@@ -110,20 +110,16 @@
       .lcard:hover .lcard-art img.wide, .lcard:focus-within .lcard-art img.wide { max-width:88%; transform:translateY(-24px); }
       /* MaCa: al pasar el cursor muestra el logo en uso */
       .lcard-art img.inuse { display:none; }
-      .lcard-use { display:none; }
       .lcard.has-use:hover, .lcard.has-use:focus-within { flex-grow:2.9; }
       .lcard.has-use:hover .lcard-art, .lcard.has-use:focus-within .lcard-art { display:flex; align-items:center; justify-content:center; gap:16px; padding:26px 18px 6px; }
       .lcard.has-use:hover .lcard-art img, .lcard.has-use:focus-within .lcard-art img { flex:0 1 46%; max-width:46%; max-height:220px; transform:translateY(-10px); }
       .lcard.has-use:hover .lcard-art img.inuse, .lcard.has-use:focus-within .lcard-art img.inuse { display:block; height:220px; object-fit:cover; border-radius:20px; filter:none; box-shadow:0 18px 30px -14px rgba(0,0,0,.4); animation:inuse-in .45s cubic-bezier(.2,.8,.2,1) both; }
-      .lcard.has-use:hover .lcard-use, .lcard.has-use:focus-within .lcard-use { display:block; margin-top:8px; font-size:.78rem; opacity:.85; animation:inuse-in .45s .05s cubic-bezier(.2,.8,.2,1) both; }
       @keyframes inuse-in { from { opacity:0; transform:translateY(14px) scale(.96); } to { opacity:1; transform:translateY(-10px); } }
-      .lcard.has-use:hover .lcard-use { transform:none; }
       .lcard-static { cursor:default; }
       .lcard.light .lcard-chip { background:rgba(0,0,0,.07); box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
-      .lcard-info { display:flex; flex-direction:column; gap:3px; padding:0 20px 20px; color:var(--card-ink,#fff); }
-      .lcard-info strong { overflow:hidden; font-size:1.02rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; text-overflow:ellipsis; white-space:nowrap; }
-      .lcard-info > span { overflow:hidden; color:var(--card-ink,#fff); opacity:.8; font-size:.76rem; text-overflow:ellipsis; white-space:nowrap; }
-      .lcard:hover .lcard-info strong { white-space:normal; }
+      .lcard-info { display:flex; flex-direction:column; gap:3px; box-sizing:border-box; width:100%; min-width:0; max-width:100%; overflow:hidden; padding:0 20px 20px; color:var(--card-ink,#fff); }
+      .lcard-info strong { display:-webkit-box; overflow:hidden; font-size:1.02rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; overflow-wrap:break-word; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+      .lcard-info > span { display:-webkit-box; overflow:hidden; color:var(--card-ink,#fff); opacity:.8; font-size:.76rem; overflow-wrap:break-word; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
       .lcard-chip { display:inline-flex; align-self:flex-start; align-items:center; gap:6px; margin-top:10px; padding:7px 12px; border-radius:100px; background:rgba(255,255,255,.24); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:var(--card-ink,#fff); font-size:.72rem; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); font-style:normal; font-weight:600; opacity:0; transform:translateY(6px); transition:opacity .35s .1s, transform .35s .1s; }
       .lcard-chip svg { width:12px; height:12px; }
       .lcard:hover .lcard-chip, .lcard:focus-within .lcard-chip { opacity:1; transform:none; }
@@ -294,25 +290,25 @@
             <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#123a63">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/posgrado-biociencias.webp" data-gallery="assets/portafolio/logotipos/posgrado-biociencias.webp|Logotipo de Posgrado en Biociencias;assets/portafolio/logotipos/posgrado-uso.webp|Posgrado en Biociencias en uso: logotipo bordado en playera polo" aria-label="Ver Posgrado en Biociencias">
                 <span class="lcard-art"><img class="disc" src="assets/portafolio/logotipos/posgrado-biociencias.webp" alt="Logotipo de Posgrado en Biociencias" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/posgrado-uso.webp" alt="Posgrado en Biociencias en uso: logotipo bordado en playera polo" loading="lazy"></span>
-                <span class="lcard-info"><strong>Posgrado en Biociencias</strong><span>Universidad de Guanajuato</span><span class="lcard-use"><b>En uso:</b> bordado en playera polo.</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
+                <span class="lcard-info"><strong>Posgrado en Biociencias</strong><span>Universidad de Guanajuato</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
             <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#5b3a2a">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/maca.webp" data-gallery="assets/portafolio/logotipos/maca.webp|Logotipo de MaCa;assets/portafolio/logotipos/maca-aplicacion.webp|MaCa en uso: aplicación del logotipo en un pastel" aria-label="Ver MaCa">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/maca.webp" alt="Logotipo de MaCa" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/maca-aplicacion.webp" alt="MaCa en uso: el logotipo como sello en un pastel" loading="lazy"></span>
-                <span class="lcard-info"><strong>MaCa</strong><span>Repostería local</span><span class="lcard-use"><b>En uso:</b> el logo como sello en sus pasteles.</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
+                <span class="lcard-info"><strong>MaCa</strong><span>Repostería local</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
             <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#113a64">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/cineteotl.webp" data-gallery="assets/portafolio/logotipos/cineteotl.webp|Logotipo de Cineteotl;assets/portafolio/logotipos/cineteotl-uso.webp|Cineteotl en uso: parche bordado en gorra" aria-label="Ver Cineteotl">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/cineteotl.webp" alt="Logotipo de Cineteotl" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/cineteotl-uso.webp" alt="Cineteotl en uso: parche bordado en gorra" loading="lazy"></span>
-                <span class="lcard-info"><strong>Cineteotl</strong><span>Grupo Scout Valle de Santiago</span><span class="lcard-use"><b>En uso:</b> parche bordado en gorra.</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
+                <span class="lcard-info"><strong>Cineteotl</strong><span>Grupo Scout</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
             <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#2d1413">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/amalia.webp" data-gallery="assets/portafolio/logotipos/amalia.webp|Logotipo de Amalia;assets/portafolio/logotipos/amalia-etiqueta.webp|Amalia en uso: etiqueta textil en una prenda" aria-label="Ver Amalia">
                 <span class="lcard-art"><img class="wide" src="assets/portafolio/logotipos/amalia.webp" alt="Logotipo de Amalia" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/amalia-etiqueta.webp" alt="Amalia en uso: etiqueta textil en una prenda" loading="lazy"></span>
-                <span class="lcard-info"><strong>Amalia</strong><span>Emprendimiento local</span><span class="lcard-use"><b>En uso:</b> etiqueta textil para sus prendas.</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
+                <span class="lcard-info"><strong>Amalia</strong><span>Emprendimiento local</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
             <article class="lcard light" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#1b3a4b">
