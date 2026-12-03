@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portafolio de Paulina Chavarría, artista digital y diseñadora multimedia.">
+    <title>Paulina Chavarría | Portafolio</title>
+    <style>
+      :root { --ink:#222222; --muted:#737373; --paper:#f9f9f8; --blue:#10a9ef; --green:#66ed9a; --line:#e5e5e2; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { min-width:320px; margin:0; overflow-x:hidden; color:var(--ink); background-color:var(--paper); background-image:linear-gradient(rgba(16,169,239,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(16,169,239,.10) 1px,transparent 1px); background-size:42px 42px; font-family:Arial,Helvetica,sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      /* ===== Proyectos ===== */
+      :root { --sky:#2f7bff; --sky2:#5aa2ff; --cyan:#35c6f0; --glass:rgba(255,255,255,.74); --soft:0 24px 60px -24px rgba(30,60,120,.28),0 2px 6px rgba(20,40,80,.06); }
+      .works { position:relative; padding:110px clamp(18px,5vw,72px) 140px; background:radial-gradient(1200px 520px at 50% 0,rgba(255,255,255,.95),rgba(249,249,248,.6) 60%,transparent); font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
+      .works-head { display:flex; flex-direction:column; align-items:center; text-align:center; }
+      .chip { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border:1px solid rgba(0,0,0,.06); border-radius:100px; background:var(--glass); box-shadow:0 10px 30px -12px rgba(0,0,0,.18),inset 0 1px 0 #fff; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); font-size:.82rem; font-weight:500; color:#3b3b3b; }
+      .chip svg { width:16px; height:16px; }
+      .works-title { margin:30px 0 0; font-size:clamp(2.6rem,7vw,6.2rem); font-weight:600; letter-spacing:-.055em; line-height:.92; color:#5c5c5c; }
+      .works-title .ghost { display:block; color:#c9c9c9; }
+      .select-box { position:relative; display:inline-block; margin-top:18px; padding:12px; border:1.5px solid var(--cyan); transform:rotate(-2deg); }
+      .select-box i { position:absolute; width:13px; height:13px; border:1.5px solid var(--cyan); background:#fff; }
+      .select-box i:nth-child(2){top:-7px;left:-7px}.select-box i:nth-child(3){top:-7px;right:-7px}.select-box i:nth-child(4){bottom:-7px;left:-7px}.select-box i:nth-child(5){bottom:-7px;right:-7px}
+      .glass-word { display:block; padding:.08em .32em .14em; border-radius:28px; background:linear-gradient(180deg,#fff,#f1f3f7); box-shadow:var(--soft),inset 0 1px 0 #fff; background-clip:padding-box; }
+      .glass-word b { font-weight:600; background:linear-gradient(90deg,#4f6bd8,#2e3a5c 70%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      .note-tag { margin-top:26px; padding:7px 14px; border-radius:8px; background:linear-gradient(90deg,#33c4f0,#53d6f5); color:#fff; font-size:.92rem; font-weight:600; transform:rotate(-2deg); box-shadow:0 10px 24px -10px rgba(53,198,240,.8); }
+      .cat-nav { position:sticky; z-index:20; top:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; width:max-content; max-width:100%; margin:70px auto 0; padding:7px; border:1px solid rgba(0,0,0,.05); border-radius:100px; background:rgba(255,255,255,.78); box-shadow:var(--soft); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+      .cat-nav a { display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:100px; color:#555; font-size:.82rem; font-weight:500; transition:background .2s,color .2s; }
+      .cat-nav a:hover,.cat-nav a.is-active { background:#1f1f1f; color:#fff; }
+      .cat-nav a span { display:grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border-radius:100px; background:rgba(47,123,255,.12); color:var(--sky); font-size:.7rem; font-weight:700; }
+      .cat-nav a.is-active span,.cat-nav a:hover span { background:rgba(255,255,255,.18); color:#fff; }
+      .cat { max-width:1180px; margin:0 auto; padding-top:120px; scroll-margin-top:60px; }
+      .cat-head { display:flex; align-items:flex-end; gap:22px; margin-bottom:44px; }
+      .cat-num { display:grid; flex:none; place-items:center; width:58px; height:58px; border-radius:18px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 14px 30px -10px rgba(47,123,255,.7),inset 0 1px 0 rgba(255,255,255,.5); color:#fff; font-size:1rem; font-weight:700; }
+      .cat-head h3 { margin:0; font-size:clamp(1.9rem,3.6vw,3rem); font-weight:600; letter-spacing:-.05em; line-height:1; }
+      .cat-head p { margin:8px 0 0; color:var(--muted); font-size:.95rem; }
+      .cat-head .count { margin-left:auto; padding:8px 14px; border-radius:100px; background:var(--glass); box-shadow:0 6px 18px -10px rgba(0,0,0,.25); color:#666; font-size:.78rem; white-space:nowrap; }
+      .zoom { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+      .zoom img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+      .zoom:hover img { transform:scale(1.035); }
+      .cap { display:flex; flex-direction:column; gap:3px; padding:16px 6px 4px; text-align:center; }
+      .cap strong { font-size:1.05rem; font-weight:600; letter-spacing:-.02em; }
+      .cap span { color:var(--muted); font-size:.8rem; font-style:italic; }
+      /* Logotipos: tarjetas con placa inclinada */
+      .logo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:56px 44px; padding:20px 18px 0; }
+      .tilt { position:relative; }
+      .tilt::before { position:absolute; inset:18px -14px -14px 14px; z-index:0; border-radius:26px; background:var(--plate,linear-gradient(135deg,#2f7bff,#35c6f0)); transform:rotate(var(--r,-6deg)); content:""; }
+      .tilt .card { position:relative; z-index:1; padding:14px; border-radius:24px; background:#fafafa; box-shadow:0 30px 50px -22px rgba(0,0,0,.35); }
+      .tilt .frame { overflow:hidden; aspect-ratio:4/3; border-radius:16px; background:linear-gradient(180deg,#fff,#f1f3f7); }
+      .tilt .frame.contain img,.tilt .frame video { object-fit:contain; padding:18px; }
+      .tilt .frame video { display:block; width:100%; height:100%; background:#fff; }
+      .tilt .frame.dark { background:#111; }
+      .tilt .star { position:absolute; z-index:2; bottom:-20px; left:50%; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,.15); transform:translateX(-50%); color:#f6b51e; font-size:20px; }
+      /* Impresión: bento */
+      .bento { display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:150px; gap:18px; }
+      .tile { position:relative; overflow:hidden; border-radius:24px; background:#fff; box-shadow:var(--soft); }
+      .tile .zoom { height:100%; }
+      .tile .label { position:absolute; left:14px; bottom:14px; display:flex; align-items:center; gap:8px; padding:8px 13px; border-radius:100px; background:rgba(255,255,255,.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 6px 18px -8px rgba(0,0,0,.3); font-size:.76rem; font-weight:600; pointer-events:none; }
+      .tile .label::before { width:7px; height:7px; border-radius:50%; background:var(--sky); content:""; }
+      .t-a { grid-column:span 2; grid-row:span 4; } .t-b { grid-column:span 4; grid-row:span 2; } .t-c { grid-column:span 2; grid-row:span 2; } .t-d { grid-column:span 2; grid-row:span 2; } .t-e { grid-column:span 3; grid-row:span 2; } .t-f { grid-column:span 3; grid-row:span 2; }
+      .t-contain img { object-fit:contain; background:#f3f3f1; }
+      /* Redes sociales */
+      .panel { border:1px solid rgba(0,0,0,.05); border-radius:30px; background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(245,246,250,.85)); box-shadow:var(--soft); }
+      .panel-bar { display:flex; align-items:center; gap:10px; padding:16px 22px; border-bottom:1px solid rgba(0,0,0,.05); color:#444; font-size:.86rem; font-weight:600; }
+      .panel-bar .dots { display:flex; gap:6px; } .panel-bar .dots i { width:10px; height:10px; border-radius:50%; background:#e2e2e6; }
+      .panel-bar small { margin-left:auto; color:var(--muted); font-weight:400; }
+      .strip { display:flex; gap:16px; overflow-x:auto; padding:22px; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+      .strip .slide { flex:0 0 clamp(200px,24vw,270px); overflow:hidden; aspect-ratio:4/5; border-radius:18px; box-shadow:0 14px 30px -18px rgba(0,0,0,.4); scroll-snap-align:start; }
+      .strip .zoom { height:100%; }
+      .car-tabs { display:flex; gap:8px; overflow-x:auto; padding:18px 22px 0; scrollbar-width:none; }
+      .car-tabs::-webkit-scrollbar { display:none; }
+      .car-tabs button { display:flex; flex:none; align-items:center; gap:8px; padding:9px 15px; border:1px solid rgba(0,0,0,.06); border-radius:100px; background:#fff; color:#555; font:inherit; font-size:.8rem; font-weight:500; cursor:pointer; transition:background .2s,color .2s; }
+      .car-tabs button span { display:grid; place-items:center; min-width:20px; height:20px; padding:0 6px; border-radius:100px; background:rgba(47,123,255,.12); color:var(--sky); font-size:.68rem; font-weight:700; }
+      .car-tabs button[aria-selected="true"],.car-tabs button:hover { background:#1f1f1f; color:#fff; }
+      .car-tabs button[aria-selected="true"] span,.car-tabs button:hover span { background:rgba(255,255,255,.18); color:#fff; }
+      .strip.seamless { gap:0; margin:22px; padding:0; border-radius:18px; box-shadow:0 18px 36px -22px rgba(0,0,0,.45); }
+      .strip.seamless .slide { border-radius:0; box-shadow:none; }
+      .strip[hidden] { display:none; }
+      .phone { position:relative; }
+      .phone video { cursor:pointer; }
+      .rc { position:absolute; left:6px; right:6px; bottom:6px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:34px 12px 12px; border-radius:0 0 16px 16px; background:linear-gradient(180deg,transparent,rgba(0,0,0,.72)); color:#fff; }
+      .rc button { display:grid; flex:none; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.95); color:#111; cursor:pointer; }
+      .rc button svg { width:14px; height:14px; }
+      .rc .rc-mute { width:26px; height:26px; background:rgba(255,255,255,.22); color:#fff; }
+      .rc time { margin-left:auto; font-size:.7rem; font-variant-numeric:tabular-nums; opacity:.9; }
+      .rc input[type=range] { order:5; flex:1 1 100%; height:18px; margin:0; background:transparent; cursor:pointer; -webkit-appearance:none; appearance:none; }
+      .rc input[type=range]::-webkit-slider-runnable-track { height:6px; border-radius:6px; background:linear-gradient(90deg,var(--sky2) var(--p,0%),rgba(255,255,255,.35) var(--p,0%)); }
+      .rc input[type=range]::-webkit-slider-thumb { width:16px; height:16px; margin-top:-5px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.4); -webkit-appearance:none; }
+      .rc input[type=range]::-moz-range-track { height:6px; border-radius:6px; background:rgba(255,255,255,.35); }
+      .rc input[type=range]::-moz-range-progress { height:6px; border-radius:6px; background:var(--sky2); }
+      .rc input[type=range]::-moz-range-thumb { width:16px; height:16px; border:0; border-radius:50%; background:#fff; }
+      .social-row { display:grid; grid-template-columns:1.25fr 1fr; gap:24px; margin-top:24px; }
+      .posts { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; padding:22px; }
+      .posts .p { grid-column:span 2; }
+      .posts .p:nth-child(4),.posts .p:nth-child(5) { grid-column:span 3; }
+      .posts .p.wide2 { grid-column:1/-1; aspect-ratio:2048/1227; }
+      .posts .wide { grid-column:1/-1; overflow:hidden; aspect-ratio:16/9; border-radius:18px; }
+      .posts .p { overflow:hidden; aspect-ratio:4/5; border-radius:18px; box-shadow:0 14px 30px -18px rgba(0,0,0,.4); }
+      .posts .zoom { height:100%; }
+      .posts { align-items:start; }
+      .posts .p.sq { aspect-ratio:1/1; }
+      .posts .p.fit img { object-fit:contain; background:#efe6dc; }
+      .phones { display:flex; justify-content:center; align-items:center; gap:22px; padding:28px 22px; }
+      .phone { width:min(30%,200px); padding:6px; border-radius:22px; background:#151515; box-shadow:0 30px 50px -20px rgba(0,0,0,.45); }
+      .phone:nth-child(odd){ transform:rotate(-0.8deg); } .phone:nth-child(even){ transform:rotate(0.8deg); }
+      @media (min-width:901px) { .social-row .phones { display:grid; grid-template-columns:1fr 1fr; justify-items:center; align-content:space-evenly; height:calc(100% - 52px); gap:26px 18px; padding:26px 22px; } .social-row .phone { width:min(88%,180px); } .social-row .phone:nth-child(odd){ transform:rotate(-0.8deg); } .social-row .phone:nth-child(even){ transform:rotate(0.8deg); } .social-row .phone:nth-child(5){ grid-column:1/-1; } }
+      .phone video { display:block; width:100%; height:auto; border-radius:16px; object-fit:contain; background:#000; }
+      /* Reproductor estilo dashboard */
+      .player { display:grid; grid-template-columns:1.7fr 1fr; }
+      .player-main { padding:22px; }
+      .player-main video { display:block; width:100%; aspect-ratio:16/9; border-radius:20px; background:#0d0d0d; box-shadow:0 24px 40px -24px rgba(0,0,0,.5); }
+      .now { display:flex; align-items:center; gap:12px; margin-top:18px; }
+      .now strong { font-size:1.25rem; font-weight:600; letter-spacing:-.03em; }
+      .now span { color:var(--muted); font-size:.85rem; }
+      .desc { margin:12px 0 0; max-width:62ch; color:#5f5f5f; font-size:.92rem; line-height:1.55; }
+      .credits { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+      .credits[hidden] { display:none; }
+      .credits span { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border:1px solid rgba(47,123,255,.15); border-radius:100px; background:rgba(47,123,255,.06); color:#333; font-size:.78rem; }
+      .credits b { color:var(--sky); font-weight:600; }
+      .playlist { display:flex; flex-direction:column; gap:12px; margin:0; padding:22px 22px 22px 0; list-style:none; }
+      .playlist button { display:flex; align-items:center; gap:14px; width:100%; padding:12px; border:1px solid rgba(0,0,0,.05); border-radius:18px; background:#fff; box-shadow:0 10px 24px -16px rgba(0,0,0,.3); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:transform .2s,box-shadow .2s,opacity .2s; }
+      .playlist button:not(.is-on) { opacity:.62; }
+      .playlist button:hover { opacity:1; transform:translateY(-2px); }
+      .playlist button.is-on { box-shadow:0 0 0 2px var(--sky),0 16px 30px -18px rgba(47,123,255,.7); }
+      .playlist img { flex:none; width:86px; aspect-ratio:16/10; border-radius:11px; object-fit:cover; }
+      .playlist .meta { display:flex; flex-direction:column; gap:3px; min-width:0; }
+      .playlist .meta strong { display:flex; align-items:center; gap:7px; font-size:.95rem; font-weight:600; }
+      .playlist .meta strong::before { width:0; height:0; border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:8px solid #f6b51e; content:""; }
+      .playlist .meta small { color:var(--muted); font-size:.78rem; }
+      .playlist time { margin-left:auto; padding-left:8px; color:#888; font-size:.78rem; }
+      /* Visor */
+      .viewer { width:min(1100px,94vw); max-height:92vh; padding:0; border:0; border-radius:22px; background:transparent; }
+      .viewer::backdrop { background:rgba(240,242,246,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+      .viewer img { display:block; max-width:100%; max-height:88vh; margin:auto; border-radius:18px; box-shadow:0 30px 70px -20px rgba(0,0,0,.45); }
+      .viewer button { position:fixed; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.92); box-shadow:0 10px 26px -8px rgba(0,0,0,.3); color:#222; cursor:pointer; transition:transform .2s,background .2s; }
+      .viewer button:hover { background:#fff; transform:scale(1.06); }
+      .viewer .v-close { top:22px; right:22px; width:44px; height:44px; font-size:18px; }
+      .viewer .v-nav { top:50%; width:56px; height:56px; margin-top:-28px; font-size:34px; line-height:1; padding-bottom:4px; }
+      .viewer .v-nav:hover { transform:scale(1.08); }
+      .viewer .v-prev { left:clamp(10px,3vw,40px); } .viewer .v-next { right:clamp(10px,3vw,40px); }
+      .viewer .v-nav[hidden] { display:none; }
+      .works-foot { display:grid; place-items:center; margin-top:130px; text-align:center; }
+      .works-foot h3 { margin:0 0 22px; font-size:clamp(1.8rem,4vw,3.2rem); font-weight:600; letter-spacing:-.05em; }
+      .works-foot a { padding:14px 26px; border-radius:100px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 16px 30px -12px rgba(47,123,255,.8); color:#fff; font-weight:600; }
+      @media (max-width:900px) { .phones { justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; padding:28px 30px; scrollbar-width:none; } .phones::-webkit-scrollbar { display:none; } .phone { flex:none; width:min(58%,230px); scroll-snap-align:center; } .logo-grid { grid-template-columns:repeat(2,1fr); } .social-row,.player { grid-template-columns:1fr; } .playlist { padding:0 22px 22px; } .bento { grid-template-columns:repeat(2,1fr); grid-auto-rows:170px; } .t-a,.t-b,.t-c,.t-d,.t-e,.t-f { grid-column:span 1; grid-row:span 2; } .t-a { grid-row:span 3; } .t-b,.t-e,.t-f { grid-column:span 2; } }
+      @media (max-width:600px) { .works { padding-top:90px; } .cat-nav { flex-wrap:nowrap; justify-content:flex-start; width:auto; margin-top:50px; overflow-x:auto; scrollbar-width:none; } .cat-nav::-webkit-scrollbar { display:none; } .cat-nav a { flex:none; padding:8px 12px; font-size:.74rem; } .cat-head { flex-wrap:wrap; } .cat-head .count { margin-left:0; } .logo-grid { grid-template-columns:1fr; gap:48px; } .posts { grid-template-columns:repeat(2,1fr); } .posts .p,.posts .p:nth-child(4),.posts .p:nth-child(5) { grid-column:auto; } .posts .p.wide2 { grid-column:1/-1; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="works" id="inicio" aria-label="Portafolio de Paulina Chavarría">
+        <header class="works-head">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>5 áreas de trabajo</span>
+          <h1 class="works-title"><span>Paulina</span><span class="ghost">Chavarría</span><span class="select-box"><span class="glass-word"><b>Artista Digital</b></span><i></i><i></i><i></i><i></i></span></h1>
+          <span class="note-tag">*diseño, motion &amp; video</span>
+        </header>
+
+        <nav class="cat-nav" aria-label="Categorías de proyectos">
+          <a href="#logotipos">Logotipos <span>6</span></a>
+          <a href="#impresion">Impresión <span>6</span></a>
+          <a href="#redes">Redes sociales <span>48</span></a>
+          <a href="#animacion">Animación <span>6</span></a>
+          <a href="#video">Edición de video <span>2</span></a>
+        </nav>
+
+        <!-- 01 Logotipos -->
+        <section class="cat" id="logotipos">
+          <div class="cat-head"><span class="cat-num">01</span><div><h3>Logotipos</h3><p>Identidades visuales para marcas, instituciones y grupos.</p></div><span class="count">6 piezas</span></div>
+          <div class="logo-grid">
+            <figure class="tilt" style="--plate:linear-gradient(135deg,#1e6fd9,#35c6f0);--r:-7deg"><div class="card"><div class="frame contain"><button class="zoom" data-full="assets/portafolio/logotipos/posgrado-biociencias.webp"><img src="assets/portafolio/logotipos/posgrado-biociencias.webp" alt="Logotipo del Posgrado en Biociencias, Universidad de Guanajuato" loading="lazy"></button></div><figcaption class="cap"><strong>Posgrado en Biociencias</strong><span>Universidad de Guanajuato</span></figcaption></div></figure>
+            <figure class="tilt" style="--plate:linear-gradient(135deg,#f2a7b8,#e5667e);--r:6deg"><div class="card"><div class="frame contain"><button class="zoom" data-full="assets/portafolio/logotipos/maca.webp"><img src="assets/portafolio/logotipos/maca.webp" alt="Logotipo de MaCa, el sabor de tus deseos" loading="lazy"></button></div><figcaption class="cap"><strong>MaCa</strong><span>Repostería · identidad</span></figcaption></div><span class="star" aria-hidden="true">★</span></figure>
+            <figure class="tilt" style="--plate:linear-gradient(135deg,#f3c34a,#e1792f);--r:-5deg"><div class="card"><div class="frame contain"><button class="zoom" data-full="assets/portafolio/logotipos/cineteotl.webp"><img src="assets/portafolio/logotipos/cineteotl.webp" alt="Logotipo de Cineteotl, Grupo Scout Valle de Santiago" loading="lazy"></button></div><figcaption class="cap"><strong>Cineteotl</strong><span>Grupo Scout Valle de Santiago</span></figcaption></div></figure>
+            <figure class="tilt" style="--plate:linear-gradient(135deg,#3a3a3a,#8a8a8a);--r:5deg"><div class="card"><div class="frame contain"><button class="zoom" data-full="assets/portafolio/logotipos/amalia.webp"><img src="assets/portafolio/logotipos/amalia.webp" alt="Logotipo de Amalia" loading="lazy"></button></div><figcaption class="cap"><strong>Amalia</strong><span>Marca personal</span></figcaption></div></figure>
+            <figure class="tilt" style="--plate:linear-gradient(135deg,#f6c1cd,#c95c74);--r:-6deg"><div class="card"><div class="frame"><button class="zoom" data-full="assets/portafolio/logotipos/maca-aplicacion.webp"><img src="assets/portafolio/logotipos/maca-aplicacion.webp" alt="Aplicación del logotipo de MaCa en un pastel" loading="lazy"></button></div><figcaption class="cap"><strong>MaCa en uso</strong><span>Aplicación de marca</span></figcaption></div></figure>
+            <figure class="tilt" style="--plate:linear-gradient(135deg,#9ee25a,#2fb5d6);--r:6deg"><div class="card"><div class="frame"><video src="assets/portafolio/logotipos/noticiero-animado.mp4" poster="assets/portafolio/logotipos/noticiero-animado-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Logotipo animado: Un noticiero fuera de este mundo"></video></div><figcaption class="cap"><strong>Un noticiero fuera de este mundo</strong><span>Logotipo animado</span></figcaption></div></figure>
+          </div>
+        </section>
+
+        <!-- 02 Impresión -->
+        <section class="cat" id="impresion">
+          <div class="cat-head"><span class="cat-num">02</span><div><h3>Materiales para impresión</h3><p>Carteles, folletos y lonas pensados para verse de lejos y leerse de cerca.</p></div><span class="count">6 piezas</span></div>
+          <div class="bento">
+            <div class="tile t-a"><button class="zoom" data-full="assets/portafolio/impresion/ponteloslentes.webp"><img src="assets/portafolio/impresion/ponteloslentes.webp" alt="Cartel Ponte los lentes, Sentinella" loading="lazy"></button><span class="label">Ponte los lentes · cartel</span></div>
+            <div class="tile t-b"><button class="zoom" data-full="assets/portafolio/impresion/lona-scouts.webp"><img src="assets/portafolio/impresion/lona-scouts.webp" alt="Lona Tu pantalla te aísla, Scouts te conecta" loading="lazy"></button><span class="label">Lona Scouts</span></div>
+            <div class="tile t-c"><button class="zoom" data-full="assets/portafolio/impresion/cartel-collage.webp"><img src="assets/portafolio/impresion/cartel-collage.webp" alt="Cartel ilustrado en collage" loading="lazy"></button><span class="label">Cartel collage</span></div>
+            <div class="tile t-d t-contain"><button class="zoom" data-full="assets/portafolio/impresion/sentinella-flyer.webp"><img src="assets/portafolio/impresion/sentinella-flyer.webp" alt="Flyer de Sentinella" loading="lazy"></button><span class="label">Sentinella · flyer</span></div>
+            <div class="tile t-e"><button class="zoom" data-full="assets/portafolio/impresion/folleto-scouts-frente.webp"><img src="assets/portafolio/impresion/folleto-scouts-frente.webp" alt="Folleto tríptico Scouts, exterior" loading="lazy"></button><span class="label">Tríptico Scouts · exterior</span></div>
+            <div class="tile t-f"><button class="zoom" data-full="assets/portafolio/impresion/folleto-scouts-interior.webp"><img src="assets/portafolio/impresion/folleto-scouts-interior.webp" alt="Folleto tríptico Scouts, interior" loading="lazy"></button><span class="label">Tríptico Scouts · interior</span></div>
+          </div>
+        </section>
+
+        <!-- 03 Redes sociales -->
+        <section class="cat" id="redes">
+          <div class="cat-head"><span class="cat-num">03</span><div><h3>Material para redes sociales</h3><p>Carruseles, posts y reels con una voz visual propia para cada marca.</p></div><span class="count">48 piezas</span></div>
+          <div class="panel carousels" data-carousels>
+            <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Carruseles<small>Desliza →</small></div>
+            <div class="car-tabs" role="tablist">
+              <button type="button" role="tab" aria-selected="true" data-tab="c4">Así funciona tu cerebro cuando tienes estrés</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="c2">¿Qué es la atención?</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="c3">6 tipos de memoria</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="tdah">Errores al tratar TDAH en niños</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="c1">¿Qué es la neuropsicología?</button>
+            </div>
+            <div class="strip seamless" data-set="c4">
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel4-01.webp"><img src="assets/portafolio/redes/carrusel4-01.webp" alt="Carrusel Así funciona tu cerebro cuando tienes estrés, lámina 1" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel4-02.webp"><img src="assets/portafolio/redes/carrusel4-02.webp" alt="Carrusel Así funciona tu cerebro cuando tienes estrés, lámina 2" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel4-03.webp"><img src="assets/portafolio/redes/carrusel4-03.webp" alt="Carrusel Así funciona tu cerebro cuando tienes estrés, lámina 3" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel4-04.webp"><img src="assets/portafolio/redes/carrusel4-04.webp" alt="Carrusel Así funciona tu cerebro cuando tienes estrés, lámina 4" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel4-05.webp"><img src="assets/portafolio/redes/carrusel4-05.webp" alt="Carrusel Así funciona tu cerebro cuando tienes estrés, lámina 5" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel4-06.webp"><img src="assets/portafolio/redes/carrusel4-06.webp" alt="Carrusel Así funciona tu cerebro cuando tienes estrés, lámina 6" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel4-07.webp"><img src="assets/portafolio/redes/carrusel4-07.webp" alt="Carrusel Así funciona tu cerebro cuando tienes estrés, lámina 7" loading="lazy"></button></div>
+            </div>
+            <div class="strip seamless" data-set="c2" hidden>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-01.webp"><img src="assets/portafolio/redes/carrusel2-01.webp" alt="Carrusel ¿Qué es la atención?, lámina 1" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-02.webp"><img src="assets/portafolio/redes/carrusel2-02.webp" alt="Carrusel ¿Qué es la atención?, lámina 2" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-03.webp"><img src="assets/portafolio/redes/carrusel2-03.webp" alt="Carrusel ¿Qué es la atención?, lámina 3" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-04.webp"><img src="assets/portafolio/redes/carrusel2-04.webp" alt="Carrusel ¿Qué es la atención?, lámina 4" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-05.webp"><img src="assets/portafolio/redes/carrusel2-05.webp" alt="Carrusel ¿Qué es la atención?, lámina 5" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-06.webp"><img src="assets/portafolio/redes/carrusel2-06.webp" alt="Carrusel ¿Qué es la atención?, lámina 6" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-07.webp"><img src="assets/portafolio/redes/carrusel2-07.webp" alt="Carrusel ¿Qué es la atención?, lámina 7" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-08.webp"><img src="assets/portafolio/redes/carrusel2-08.webp" alt="Carrusel ¿Qué es la atención?, lámina 8" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel2-09.webp"><img src="assets/portafolio/redes/carrusel2-09.webp" alt="Carrusel ¿Qué es la atención?, lámina 9" loading="lazy"></button></div>
+            </div>
+            <div class="strip seamless" data-set="c3" hidden>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-01.webp"><img src="assets/portafolio/redes/carrusel3-01.webp" alt="Carrusel 6 tipos de memoria, lámina 1" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-02.webp"><img src="assets/portafolio/redes/carrusel3-02.webp" alt="Carrusel 6 tipos de memoria, lámina 2" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-03.webp"><img src="assets/portafolio/redes/carrusel3-03.webp" alt="Carrusel 6 tipos de memoria, lámina 3" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-04.webp"><img src="assets/portafolio/redes/carrusel3-04.webp" alt="Carrusel 6 tipos de memoria, lámina 4" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-05.webp"><img src="assets/portafolio/redes/carrusel3-05.webp" alt="Carrusel 6 tipos de memoria, lámina 5" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-06.webp"><img src="assets/portafolio/redes/carrusel3-06.webp" alt="Carrusel 6 tipos de memoria, lámina 6" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-07.webp"><img src="assets/portafolio/redes/carrusel3-07.webp" alt="Carrusel 6 tipos de memoria, lámina 7" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel3-08.webp"><img src="assets/portafolio/redes/carrusel3-08.webp" alt="Carrusel 6 tipos de memoria, lámina 8" loading="lazy"></button></div>
+            </div>
+            <div class="strip seamless" data-set="tdah" hidden>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel-carrusel23-01.webp"><img src="assets/portafolio/redes/carrusel-carrusel23-01.webp" alt="Carrusel Errores al tratar TDAH en niños, lámina 1" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel-carrusel23-02.webp"><img src="assets/portafolio/redes/carrusel-carrusel23-02.webp" alt="Carrusel Errores al tratar TDAH en niños, lámina 2" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel-carrusel23-03.webp"><img src="assets/portafolio/redes/carrusel-carrusel23-03.webp" alt="Carrusel Errores al tratar TDAH en niños, lámina 3" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel-carrusel23-04.webp"><img src="assets/portafolio/redes/carrusel-carrusel23-04.webp" alt="Carrusel Errores al tratar TDAH en niños, lámina 4" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel-carrusel23-05.webp"><img src="assets/portafolio/redes/carrusel-carrusel23-05.webp" alt="Carrusel Errores al tratar TDAH en niños, lámina 5" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel-carrusel23-06.webp"><img src="assets/portafolio/redes/carrusel-carrusel23-06.webp" alt="Carrusel Errores al tratar TDAH en niños, lámina 6" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel-carrusel23-07.webp"><img src="assets/portafolio/redes/carrusel-carrusel23-07.webp" alt="Carrusel Errores al tratar TDAH en niños, lámina 7" loading="lazy"></button></div>
+            </div>
+            <div class="strip seamless" data-set="c1" hidden>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel1-01.webp"><img src="assets/portafolio/redes/carrusel1-01.webp" alt="Carrusel ¿Qué es la neuropsicología?, lámina 1" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel1-02.webp"><img src="assets/portafolio/redes/carrusel1-02.webp" alt="Carrusel ¿Qué es la neuropsicología?, lámina 2" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel1-03.webp"><img src="assets/portafolio/redes/carrusel1-03.webp" alt="Carrusel ¿Qué es la neuropsicología?, lámina 3" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel1-04.webp"><img src="assets/portafolio/redes/carrusel1-04.webp" alt="Carrusel ¿Qué es la neuropsicología?, lámina 4" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel1-05.webp"><img src="assets/portafolio/redes/carrusel1-05.webp" alt="Carrusel ¿Qué es la neuropsicología?, lámina 5" loading="lazy"></button></div>
+              <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel1-06.webp"><img src="assets/portafolio/redes/carrusel1-06.webp" alt="Carrusel ¿Qué es la neuropsicología?, lámina 6" loading="lazy"></button></div>
+            </div>
+          </div>
+          <div class="social-row">
+            <div class="panel">
+              <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Posts<small>MaCa · Psicología · Open Day · Sentinella</small></div>
+              <div class="posts">
+                <div class="p sq"><button class="zoom" data-full="assets/portafolio/redes/maca-post2.webp"><img src="assets/portafolio/redes/maca-post2.webp" alt="Post de MaCa: panqué de Philadelphia con blueberries" loading="lazy"></button></div>
+                <div class="p sq"><button class="zoom" data-full="assets/portafolio/redes/maca-post3.webp"><img src="assets/portafolio/redes/maca-post3.webp" alt="Post de MaCa: charola con pepino, jícama y zanahoria" loading="lazy"></button></div>
+                <div class="p"><button class="zoom" data-full="assets/portafolio/redes/imagen5.webp"><img src="assets/portafolio/redes/imagen5.webp" alt="Post: ¿y si no es berrinche?" loading="lazy"></button></div>
+                <div class="p"><button class="zoom" data-full="assets/portafolio/redes/imagen7.webp"><img src="assets/portafolio/redes/imagen7.webp" alt="Post: Entender tu cerebro" loading="lazy"></button></div>
+                <div class="p"><button class="zoom" data-full="assets/portafolio/redes/post5-open-day.webp"><img src="assets/portafolio/redes/post5-open-day.webp" alt="Post: Open Day 2026, Laboratorio de Visión, Robótica e Inteligencia Artificial" loading="lazy"></button></div>
+                <div class="p wide2"><button class="zoom" data-full="assets/portafolio/redes/post-sentinella.webp"><img src="assets/portafolio/redes/post-sentinella.webp" alt="Post: Sentinella, experiencia de realidad virtual para la prevención del suicidio" loading="lazy"></button></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Reels<small>MaCa · Verde · Eventos</small></div>
+              <div class="phones">
+                <div class="phone"><video src="assets/portafolio/redes/reels-reel1.mp4" poster="assets/portafolio/redes/reels-reel1-poster.webp" width="720" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel de MaCa"></video></div>
+                <div class="phone"><video src="assets/portafolio/redes/reels-reel2.mp4" poster="assets/portafolio/redes/reels-reel2-poster.webp" width="654" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel de MaCa: Navidad"></video></div>
+                <div class="phone"><video src="assets/portafolio/redes/reel7.mp4" poster="assets/portafolio/redes/reel7-poster.webp" width="720" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: Verde"></video></div>
+                <div class="phone"><video src="assets/portafolio/redes/reel-entrevista2.mp4" poster="assets/portafolio/redes/reel-entrevista2-poster.webp" width="360" height="640" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: entrevista"></video></div>
+                <div class="phone"><video src="assets/portafolio/redes/reel-evento-1.mp4" poster="assets/portafolio/redes/reel-evento-1-poster.webp" width="360" height="640" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: evento Arte y Tecnología"></video></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 Animación de gráficos -->
+        <section class="cat" id="animacion">
+          <div class="cat-head"><span class="cat-num">04</span><div><h3>Animación de gráficos</h3><p>Motion graphics, personajes y explicaciones en movimiento.</p></div><span class="count">6 videos</span></div>
+          <div class="panel player" data-player>
+            <div class="player-main">
+              <video controls playsinline preload="none" src="assets/portafolio/animacion/ag1.mp4" poster="assets/portafolio/animacion/ag1-poster.webp"></video>
+              <div class="now"><strong data-title>Plantas de interior</strong><span data-sub>Animación de interfaz · 0:07</span></div>
+              <p class="desc" data-desc>Animación de interfaz que simula una búsqueda: se escribe la consulta y aparecen tarjetas con plantas para interiores. Incluye sonidos de interfaz y música.</p>
+              <div class="credits" data-credits hidden></div>
+            </div>
+            <ul class="playlist">
+              <li><button class="is-on" data-src="assets/portafolio/animacion/ag1.mp4" data-poster="assets/portafolio/animacion/ag1-poster.webp" data-sub="Animación de interfaz · 0:07" data-desc="Animación de interfaz que simula una búsqueda: se escribe la consulta y aparecen tarjetas con plantas para interiores. Incluye sonidos de interfaz y música." data-credits=""><img src="assets/portafolio/animacion/ag1-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Plantas de interior</strong><small>Animación de interfaz</small></span><time>0:07</time></button></li>
+              <li><button data-src="assets/portafolio/animacion/transicion-regresamos.mp4" data-poster="assets/portafolio/animacion/transicion-regresamos-poster.webp" data-sub="Transición de TV · 0:11" data-desc="Cortinilla para televisión que marca el regreso de un corte con el mensaje «Regresamos»." data-credits=""><img src="assets/portafolio/animacion/transicion-regresamos-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Cortinilla de regreso</strong><small>Transición de TV</small></span><time>0:11</time></button></li>
+              <li><button data-src="assets/portafolio/animacion/cuidar-el-planeta.mp4" data-poster="assets/portafolio/animacion/cuidar-el-planeta-poster.webp" data-sub="Motion graphics · 1:34" data-desc="Pieza de motion graphics con un mensaje sobre el cuidado del planeta." data-credits=""><img src="assets/portafolio/animacion/cuidar-el-planeta-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Cuidar el planeta</strong><small>Motion graphics</small></span><time>1:34</time></button></li>
+              <li><button data-src="assets/portafolio/animacion/walk-1.mp4" data-poster="assets/portafolio/animacion/walk-1-poster.webp" data-sub="Animación de personaje · 0:28" data-desc="Ciclo de caminata de un personaje animado en 2D." data-credits=""><img src="assets/portafolio/animacion/walk-1-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Ciclo de caminata</strong><small>Animación de personaje</small></span><time>0:28</time></button></li>
+              <li><button data-src="assets/portafolio/animacion/el-estrechar-que-crea.mp4" data-poster="assets/portafolio/animacion/el-estrechar-que-crea-poster.webp" data-sub="Animación 2D · 0:36" data-desc="Corto animado en 2D." data-credits=""><img src="assets/portafolio/animacion/el-estrechar-que-crea-poster.webp" alt="" loading="lazy"><span class="meta"><strong>El estrechar que crea</strong><small>Animación 2D</small></span><time>0:36</time></button></li>
+              <li><button data-src="assets/portafolio/animacion/costuras.mp4" data-poster="assets/portafolio/animacion/costuras-poster.webp" data-sub="Cortometraje animado · 2:39" data-desc="Cortometraje que combina 5 estilos de animación diferentes, entre ellos 3D, 2D y animación de gráficos." data-credits="Colaboración|Fernando Cortés;Mi parte|Edición del corto · Animación 2D · Animación de gráficos"><img src="assets/portafolio/animacion/costuras-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Costuras</strong><small>Cortometraje animado</small></span><time>2:39</time></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 05 Edición de video -->
+        <section class="cat" id="video">
+          <div class="cat-head"><span class="cat-num">05</span><div><h3>Edición de video</h3><p>Ritmo, narrativa y montaje para trailers y piezas institucionales.</p></div><span class="count">2 videos</span></div>
+          <div class="panel player" data-player>
+            <div class="player-main">
+              <video controls playsinline preload="none" src="assets/portafolio/video/sentinellatrailer-1.mp4" poster="assets/portafolio/video/sentinellatrailer-1-poster.webp"></video>
+              <div class="now"><strong data-title>Sentinella · trailer</strong><span data-sub>Trailer · 0:59</span></div>
+              <p class="desc" data-desc>Trailer de Sentinella, experiencia de realidad virtual para la prevención del suicidio.</p>
+              <div class="credits" data-credits hidden></div>
+            </div>
+            <ul class="playlist">
+              <li><button class="is-on" data-src="assets/portafolio/video/sentinellatrailer-1.mp4" data-poster="assets/portafolio/video/sentinellatrailer-1-poster.webp" data-sub="Trailer · 0:59" data-desc="Trailer de Sentinella, experiencia de realidad virtual para la prevención del suicidio." data-credits=""><img src="assets/portafolio/video/sentinellatrailer-1-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Sentinella · trailer</strong><small>Trailer</small></span><time>0:59</time></button></li>
+              <li><button data-src="assets/portafolio/video/carroelectrico-concreditos.mp4" data-poster="assets/portafolio/video/carroelectrico-concreditos-poster.webp" data-sub="Video institucional · 2:26" data-desc="Video institucional sobre el desarrollo de un carro eléctrico." data-credits=""><img src="assets/portafolio/video/carroelectrico-concreditos-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Carro eléctrico</strong><small>Video institucional</small></span><time>2:26</time></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="works-foot"><h3>¿Hacemos algo juntos?</h3><a href="mailto:chavarria.paum@gmail.com">Escríbeme</a></div>
+      </section>
+      <dialog class="viewer" id="viewer"><button type="button" class="v-close" aria-label="Cerrar">✕</button><button type="button" class="v-nav v-prev" aria-label="Imagen anterior">‹</button><img alt=""><button type="button" class="v-nav v-next" aria-label="Imagen siguiente">›</button></dialog>
+    </main>
+    <script>
+      (function () {
+        var viewer = document.getElementById('viewer');
+        var vImg = viewer.querySelector('img');
+        var prev = viewer.querySelector('.v-prev'), next = viewer.querySelector('.v-next');
+        var group = [], idx = 0;
+        function show(i) {
+          idx = (i + group.length) % group.length;
+          var b = group[idx], img = b.querySelector('img');
+          vImg.src = b.dataset.full; vImg.alt = img ? img.alt : '';
+        }
+        document.querySelectorAll('.zoom[data-full]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var box = b.closest('[data-set], .bento, .posts, .logo-grid, .strip') || document;
+            group = Array.prototype.slice.call(box.querySelectorAll('.zoom[data-full]'));
+            prev.hidden = next.hidden = group.length < 2;
+            show(group.indexOf(b));
+            viewer.showModal();
+          });
+        });
+        prev.addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+        next.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+        viewer.addEventListener('keydown', function (e) {
+          if (group.length < 2) return;
+          if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        });
+        viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('v-close')) viewer.close(); });
+
+        document.querySelectorAll('[data-player]').forEach(function (p) {
+          var video = p.querySelector('video'), title = p.querySelector('[data-title]'), sub = p.querySelector('[data-sub]'), desc = p.querySelector('[data-desc]'), cred = p.querySelector('[data-credits]');
+          p.querySelectorAll('.playlist button').forEach(function (b) {
+            b.addEventListener('click', function () {
+              p.querySelectorAll('.playlist button').forEach(function (x) { x.classList.remove('is-on'); });
+              b.classList.add('is-on');
+              video.poster = b.dataset.poster; video.src = b.dataset.src;
+              title.textContent = b.querySelector('strong').textContent; sub.textContent = b.dataset.sub;
+              desc.textContent = b.dataset.desc || '';
+              cred.innerHTML = '';
+              (b.dataset.credits || '').split(';').filter(Boolean).forEach(function (c) {
+                var parts = c.split('|'), sp = document.createElement('span'), bb = document.createElement('b');
+                bb.textContent = parts[0]; sp.appendChild(bb); sp.appendChild(document.createTextNode(parts[1] || '')); cred.appendChild(sp);
+              });
+              cred.hidden = !cred.children.length;
+              video.play().catch(function () {});
+            });
+          });
+        });
+
+        document.querySelectorAll('[data-carousels]').forEach(function (c) {
+          c.querySelectorAll('[data-tab]').forEach(function (t) {
+            t.addEventListener('click', function () {
+              c.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+              c.querySelectorAll('[data-set]').forEach(function (st) { st.hidden = st.dataset.set !== t.dataset.tab; if (!st.hidden) st.scrollLeft = 0; });
+            });
+          });
+        });
+
+        var PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>', PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+        var SOUND_OFF='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>', SOUND_ON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+        function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+        var reels = Array.prototype.slice.call(document.querySelectorAll('.reel-video'));
+        reels.forEach(function (v) {
+          var bar = document.createElement('div'); bar.className = 'rc';
+          bar.innerHTML = '<button type="button" class="rc-play" aria-label="Reproducir">' + PLAY + '</button><button type="button" class="rc-mute" aria-label="Activar sonido">' + SOUND_OFF + '</button><time>0:00</time><input type="range" min="0" max="1000" value="0" step="1" aria-label="Línea de tiempo del video">';
+          v.parentNode.appendChild(bar);
+          var play = bar.querySelector('.rc-play'), mute = bar.querySelector('.rc-mute'), seek = bar.querySelector('input'), time = bar.querySelector('time'), dragging = false, started = false;
+          function toggle() {
+            if (v.paused) {
+              if (!started) { v.muted = false; started = true; }
+              reels.forEach(function (o) { if (o !== v) o.pause(); });
+              v.play().catch(function () {});
+            } else v.pause();
+          }
+          function sync() { var p = v.duration ? v.currentTime / v.duration * 1000 : 0; if (!dragging) seek.value = p; seek.style.setProperty('--p', p / 10 + '%'); time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration); }
+          play.addEventListener('click', toggle); v.addEventListener('click', toggle);
+          v.addEventListener('dblclick', function (e) { e.preventDefault(); });
+          v.addEventListener('play', function () { play.innerHTML = PAUSE; play.setAttribute('aria-label', 'Pausar'); });
+          v.addEventListener('pause', function () { play.innerHTML = PLAY; play.setAttribute('aria-label', 'Reproducir'); });
+          v.addEventListener('volumechange', function () { mute.innerHTML = v.muted ? SOUND_OFF : SOUND_ON; mute.setAttribute('aria-label', v.muted ? 'Activar sonido' : 'Silenciar'); });
+          mute.addEventListener('click', function () { v.muted = !v.muted; started = true; });
+          v.addEventListener('timeupdate', sync); v.addEventListener('loadedmetadata', sync);
+          seek.addEventListener('input', function () { dragging = true; if (v.duration) { v.currentTime = seek.value / 1000 * v.duration; } seek.style.setProperty('--p', seek.value / 10 + '%'); });
+          seek.addEventListener('change', function () { dragging = false; });
+          v.preload = 'metadata';
+        });
+
+        var links = document.querySelectorAll('.cat-nav a');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
+            });
+          }, { rootMargin: '-45% 0px -50% 0px' });
+          document.querySelectorAll('.cat').forEach(function (s) { io.observe(s); });
+        }
+      })();
+    </script>
+  </body>
+</html>
