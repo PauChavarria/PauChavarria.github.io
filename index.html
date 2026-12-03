@@ -106,7 +106,9 @@
       .lcard-art video { width:100%; max-height:none; aspect-ratio:16/9; border-radius:16px; background:#fff; object-fit:contain; filter:none; box-shadow:0 14px 24px -10px rgba(0,0,0,.35); }
       .lcard:hover .lcard-art img, .lcard:focus-within .lcard-art img { max-height:230px; transform:translateY(-34px) scale(1.12); }
       .lcard:hover .lcard-art video { transform:translateY(-22px) scale(1.06); }
+      .lcard-art img.disc { border-radius:50%; background:#fff; }
       .lcard-static { cursor:default; }
+      .lcard.light .lcard-chip { background:rgba(0,0,0,.07); box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
       .lcard-info { display:flex; flex-direction:column; gap:3px; padding:0 20px 20px; color:var(--card-ink,#fff); }
       .lcard-info strong { overflow:hidden; font-size:1.02rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; text-overflow:ellipsis; white-space:nowrap; }
       .lcard-info > span { overflow:hidden; color:var(--card-ink,#fff); opacity:.8; font-size:.76rem; text-overflow:ellipsis; white-space:nowrap; }
@@ -232,13 +234,13 @@
         <section class="cat" id="logotipos">
           <div class="cat-head"><span class="cat-num">01</span><div><h3>Logotipos</h3><p>Identidades visuales para marcas, instituciones y grupos.</p></div><span class="count">6 piezas</span></div>
           <div class="logo-row">
-            <article class="lcard" style="--bg:linear-gradient(160deg,#e4f876,#35c48e);--card-ink:#123a63">
+            <article class="lcard light" style="--bg:linear-gradient(160deg,#e4f876,#35c48e);--card-ink:#123a63">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/posgrado-biociencias.webp" aria-label="Ver Posgrado en Biociencias">
-                <span class="lcard-art"><img src="assets/portafolio/logotipos/posgrado-biociencias.webp" alt="Logotipo de Posgrado en Biociencias" loading="lazy"></span>
+                <span class="lcard-art"><img class="disc" src="assets/portafolio/logotipos/posgrado-biociencias.webp" alt="Logotipo de Posgrado en Biociencias" loading="lazy"></span>
                 <span class="lcard-info"><strong>Posgrado en Biociencias</strong><span>Universidad de Guanajuato</span><em class="lcard-chip">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard" style="--bg:linear-gradient(160deg,#ff9ec0,#e2457e)">
+            <article class="lcard light" style="--bg:linear-gradient(160deg,#fbf1dc,#e6cfa6);--card-ink:#5b3a2a">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/maca.webp" data-gallery="assets/portafolio/logotipos/maca.webp|Logotipo de MaCa;assets/portafolio/logotipos/maca-aplicacion.webp|MaCa en uso: aplicación del logotipo en un pastel" aria-label="Ver MaCa">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/maca.webp" alt="Logotipo de MaCa" loading="lazy"></span>
                 <span class="lcard-info"><strong>MaCa</strong><span>Repostería · identidad</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
@@ -250,7 +252,7 @@
                 <span class="lcard-info"><strong>Cineteotl</strong><span>Grupo Scout Valle de Santiago</span><em class="lcard-chip">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard" style="--bg:linear-gradient(160deg,#ff6b6b,#c0123a)">
+            <article class="lcard light" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#2d1413">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/amalia.webp" aria-label="Ver Amalia">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/amalia.webp" alt="Logotipo de Amalia" loading="lazy"></span>
                 <span class="lcard-info"><strong>Amalia</strong><span>Marca personal</span><em class="lcard-chip">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
