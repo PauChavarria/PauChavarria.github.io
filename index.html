@@ -102,17 +102,16 @@
       .lcard-btn img { width:auto; height:auto; transform:none; }
       .zoom.lcard-btn:hover img { transform:none; }
       .lcard-art { position:relative; display:grid; flex:1; place-items:center; min-height:0; padding:22px 18px 6px; }
-      .lcard-art img, .lcard-art video { display:block; max-width:100%; max-height:150px; object-fit:contain; filter:drop-shadow(0 14px 18px rgba(0,0,0,.28)); transition:transform .5s cubic-bezier(.2,.8,.2,1), max-height .5s cubic-bezier(.2,.8,.2,1); }
+      .lcard-art img, .lcard-art video { display:block; max-width:100%; max-height:170px; object-fit:contain; filter:drop-shadow(0 14px 18px rgba(0,0,0,.28)); transition:transform .5s cubic-bezier(.2,.8,.2,1), max-height .5s cubic-bezier(.2,.8,.2,1); }
       .lcard-art video { width:100%; max-height:none; aspect-ratio:16/9; border-radius:16px; background:#fff; object-fit:contain; filter:none; box-shadow:0 14px 24px -10px rgba(0,0,0,.35); }
       .lcard:hover .lcard-art img, .lcard:focus-within .lcard-art img { max-height:230px; transform:translateY(-34px) scale(1.12); }
       .lcard:hover .lcard-art video { transform:translateY(-22px) scale(1.06); }
-      .lcard-art img.disc { padding:5px; border-radius:50%; background:#fff; }
       .lcard-static { cursor:default; }
-      .lcard-info { display:flex; flex-direction:column; gap:3px; padding:0 20px 20px; color:#fff; }
-      .lcard-info strong { overflow:hidden; font-size:1.02rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 1px 8px rgba(0,0,0,.18); }
-      .lcard-info > span { overflow:hidden; color:rgba(255,255,255,.85); font-size:.76rem; text-overflow:ellipsis; white-space:nowrap; }
+      .lcard-info { display:flex; flex-direction:column; gap:3px; padding:0 20px 20px; color:var(--card-ink,#fff); }
+      .lcard-info strong { overflow:hidden; font-size:1.02rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; text-overflow:ellipsis; white-space:nowrap; }
+      .lcard-info > span { overflow:hidden; color:var(--card-ink,#fff); opacity:.8; font-size:.76rem; text-overflow:ellipsis; white-space:nowrap; }
       .lcard:hover .lcard-info strong { white-space:normal; }
-      .lcard-chip { display:inline-flex; align-self:flex-start; align-items:center; gap:6px; margin-top:10px; padding:7px 12px; border-radius:100px; background:rgba(255,255,255,.22); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:#fff; font-size:.72rem; font-style:normal; font-weight:600; opacity:0; transform:translateY(6px); transition:opacity .35s .1s, transform .35s .1s; }
+      .lcard-chip { display:inline-flex; align-self:flex-start; align-items:center; gap:6px; margin-top:10px; padding:7px 12px; border-radius:100px; background:rgba(255,255,255,.24); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:var(--card-ink,#fff); font-size:.72rem; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); font-style:normal; font-weight:600; opacity:0; transform:translateY(6px); transition:opacity .35s .1s, transform .35s .1s; }
       .lcard-chip svg { width:12px; height:12px; }
       .lcard:hover .lcard-chip, .lcard:focus-within .lcard-chip { opacity:1; transform:none; }
       @media (max-width:900px) { .logo-row { height:auto; overflow-x:auto; padding:30px 6px 20px; scroll-snap-type:x mandatory; scrollbar-width:none; } .logo-row::-webkit-scrollbar { display:none; } .lcard, .lcard:hover, .lcard:focus-within { flex:0 0 62%; height:340px; scroll-snap-align:center; } .lcard-chip { opacity:1; transform:none; } .lcard:hover .lcard-art img { transform:none; max-height:150px; } }
@@ -233,25 +232,25 @@
         <section class="cat" id="logotipos">
           <div class="cat-head"><span class="cat-num">01</span><div><h3>Logotipos</h3><p>Identidades visuales para marcas, instituciones y grupos.</p></div><span class="count">6 piezas</span></div>
           <div class="logo-row">
-            <article class="lcard" style="--bg:linear-gradient(160deg,#4aa8ff,#1e5fd0)">
+            <article class="lcard" style="--bg:linear-gradient(160deg,#f4f3e4,#c1c49c);--card-ink:#1c4169">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/posgrado-biociencias.webp" aria-label="Ver Posgrado en Biociencias">
-                <span class="lcard-art"><img class="disc" src="assets/portafolio/logotipos/posgrado-biociencias.webp" alt="Logotipo de Posgrado en Biociencias" loading="lazy"></span>
+                <span class="lcard-art"><img src="assets/portafolio/logotipos/posgrado-biociencias.webp" alt="Logotipo de Posgrado en Biociencias" loading="lazy"></span>
                 <span class="lcard-info"><strong>Posgrado en Biociencias</strong><span>Universidad de Guanajuato</span><em class="lcard-chip">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard" style="--bg:linear-gradient(160deg,#ff9fb4,#d9496a)">
+            <article class="lcard" style="--bg:linear-gradient(160deg,#d8b08c,#8a5f48)">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/maca.webp" data-gallery="assets/portafolio/logotipos/maca.webp|Logotipo de MaCa;assets/portafolio/logotipos/maca-aplicacion.webp|MaCa en uso: aplicación del logotipo en un pastel" aria-label="Ver MaCa">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/maca.webp" alt="Logotipo de MaCa" loading="lazy"></span>
                 <span class="lcard-info"><strong>MaCa</strong><span>Repostería · identidad</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard" style="--bg:linear-gradient(160deg,#ffd25a,#ea7a1f)">
+            <article class="lcard" style="--bg:linear-gradient(165deg,#f0c35a 0%,#c7703a 55%,#6c2536 100%)">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/cineteotl.webp" aria-label="Ver Cineteotl">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/cineteotl.webp" alt="Logotipo de Cineteotl" loading="lazy"></span>
                 <span class="lcard-info"><strong>Cineteotl</strong><span>Grupo Scout Valle de Santiago</span><em class="lcard-chip">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard" style="--bg:linear-gradient(160deg,#6f6f78,#24242a)">
+            <article class="lcard" style="--bg:linear-gradient(160deg,#6b5a57,#2d1413)">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/amalia.webp" aria-label="Ver Amalia">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/amalia.webp" alt="Logotipo de Amalia" loading="lazy"></span>
                 <span class="lcard-info"><strong>Amalia</strong><span>Marca personal</span><em class="lcard-chip">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
