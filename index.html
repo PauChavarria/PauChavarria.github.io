@@ -177,14 +177,14 @@
       .trifold.open .tf-left { transform:none; transition-delay:0s; }
       .trifold.open .tf-right { transform:none; transition-delay:.75s; }
       .tf-stage { cursor:pointer; transition:transform .3s ease; } .tf-stage:hover { transform:translateY(-4px); } .tf-stage:focus-visible { outline:2px solid #2f6bff; outline-offset:10px; border-radius:8px; }
-      .tf-hint { display:inline-flex; align-items:center; gap:10px; padding:8px 16px 8px 8px; border-radius:100px; background:rgba(255,255,255,.75); box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); color:#444; font-size:.8rem; font-weight:600; }
-      .tf-tap { position:relative; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#1f1f1f; color:#fff; }
-      .tf-tap svg { width:17px; height:17px; animation:tf-press 1.8s ease-in-out infinite; }
-      .tf-tap::after { position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 0 rgba(47,123,255,.55); content:""; animation:tf-ring 1.8s ease-out infinite; }
-      .tf-hint-text { animation:tf-fade .4s ease both; }
+      .tf-hint { position:absolute; z-index:5; left:50%; top:50%; display:flex; flex-direction:column; align-items:center; gap:12px; color:#fff; font-size:.8rem; font-weight:600; pointer-events:none; opacity:0; transform:translate(-50%,-50%) translateZ(60px) scale(.92); transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+      .tf-hint.is-show { opacity:1; transform:translate(-50%,-50%) translateZ(60px) scale(1); }
+      .tf-tap { position:relative; display:grid; place-items:center; width:62px; height:62px; border-radius:50%; background:rgba(20,20,20,.42); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:#fff; }
+      .tf-tap svg { width:32px; height:32px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); animation:tf-press 1.8s ease-in-out infinite; }
+      .tf-tap::after { position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 0 rgba(255,255,255,.7); content:""; animation:tf-ring 1.8s ease-out infinite; }
+      .tf-hint-text { padding:6px 12px; border-radius:100px; background:rgba(20,20,20,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); white-space:nowrap; }
       @keyframes tf-press { 0%,55%,100% { transform:translate(0,0) scale(1); } 20% { transform:translate(1px,2px) scale(.86); } }
-      @keyframes tf-ring { 0%,15% { box-shadow:0 0 0 0 rgba(47,123,255,.55); } 70%,100% { box-shadow:0 0 0 12px rgba(47,123,255,0); } }
-      @keyframes tf-fade { from { opacity:0; } to { opacity:1; } }
+      @keyframes tf-ring { 0%,15% { box-shadow:0 0 0 0 rgba(255,255,255,.7); } 70%,100% { box-shadow:0 0 0 18px rgba(255,255,255,0); } }
       @media (prefers-reduced-motion:reduce) { .tf-tap svg, .tf-tap::after { animation:none; } }
       .tf-controls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin-top:26px; }
       .tf-controls button { display:inline-flex; width:auto; height:auto; align-items:center; padding:11px 18px; white-space:nowrap; border:0; border-radius:100px; background:#1f1f1f; color:#fff; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
@@ -455,12 +455,13 @@
             <h4 class="print-sub"><span>01</span>Tríptico</h4>
             <div class="trifold" data-trifold>
               <div class="tf-stage" role="button" tabindex="0">
+                <span class="tf-hint is-show" aria-hidden="true"><span class="tf-tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span><span class="tf-hint-text">Toca para abrir</span></span>
                 <div class="tf-panel tf-left"><div class="tf-face"><img src="assets/portafolio/impresion/triptico-interior-1.webp" alt="Tríptico Scouts, interior: Campismo" loading="lazy"></div><div class="tf-face tf-back"><img src="assets/portafolio/impresion/triptico-exterior-3.webp" alt="Tríptico Scouts, portada: Actividades Scout" loading="lazy"></div></div>
                 <div class="tf-panel tf-mid"><div class="tf-face"><img src="assets/portafolio/impresion/triptico-interior-2.webp" alt="Tríptico Scouts, interior: Servicio a la comunidad" loading="lazy"></div></div>
                 <div class="tf-panel tf-right"><div class="tf-face"><img src="assets/portafolio/impresion/triptico-interior-3.webp" alt="Tríptico Scouts, interior: Excursiones" loading="lazy"></div><div class="tf-face tf-back"><img src="assets/portafolio/impresion/triptico-exterior-1.webp" alt="Tríptico Scouts, solapa: Reuniones semanales" loading="lazy"></div></div>
               </div>
               <div class="tf-controls">
-                <span class="tf-hint" aria-hidden="true"><span class="tf-tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span><span class="tf-hint-text">Toca para abrir</span></span>
+                
                 <button type="button" class="zoom tf-zoom" data-full="assets/portafolio/impresion/folleto-scouts-interior.webp" data-gallery="assets/portafolio/impresion/folleto-scouts-interior.webp|Tríptico Scouts, interior;assets/portafolio/impresion/folleto-scouts-frente.webp|Tríptico Scouts, exterior">Ver en grande</button>
               </div>
             </div>
@@ -615,7 +616,11 @@
         document.querySelectorAll('[data-trifold]').forEach(function (t) {
           var hint = t.querySelector('.tf-hint-text'), stage = t.querySelector('.tf-stage');
           var verb = window.matchMedia('(hover:hover) and (pointer:fine)').matches ? 'Haz clic para ' : 'Toca para ';
-          function set(open) { t.classList.toggle('open', open); hint.textContent = verb + (open ? 'cerrar' : 'abrir'); hint.style.animation = 'none'; void hint.offsetWidth; hint.style.animation = ''; stage.setAttribute('aria-label', open ? 'Cerrar tríptico' : 'Abrir tríptico'); }
+          function set(open) { t.classList.toggle('open', open); hint.textContent = verb + (open ? 'cerrar' : 'abrir'); show(open ? 3200 : 0); stage.setAttribute('aria-label', open ? 'Cerrar tríptico' : 'Abrir tríptico'); }
+          var box = t.querySelector('.tf-hint'), timer;
+          function show(ms) { clearTimeout(timer); box.classList.add('is-show'); if (ms) timer = setTimeout(function () { box.classList.remove('is-show'); }, ms); }
+          stage.addEventListener('mouseenter', function () { show(0); });
+          stage.addEventListener('mouseleave', function () { if (t.classList.contains('open')) show(900); });
           function flip() { set(!t.classList.contains('open')); }
           stage.addEventListener('click', flip);
           stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
