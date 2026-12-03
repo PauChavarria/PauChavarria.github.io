@@ -245,6 +245,26 @@
       .phone:nth-child(odd){ transform:rotate(-0.8deg); } .phone:nth-child(even){ transform:rotate(0.8deg); }
       @media (min-width:901px) { .social-row .phones { display:grid; grid-template-columns:1fr 1fr; justify-items:center; align-content:space-evenly; height:calc(100% - 52px); gap:26px 18px; padding:26px 22px; } .social-row .phone { width:min(88%,180px); } .social-row .phone:nth-child(odd){ transform:rotate(-0.8deg); } .social-row .phone:nth-child(even){ transform:rotate(0.8deg); } .social-row .phone:nth-child(5){ grid-column:1/-1; } }
       .phone video { display:block; width:100%; height:auto; border-radius:16px; object-fit:contain; background:#000; }
+      /* Toque en celular */
+      .tap-hint { display:none; }
+      @media (max-width:900px) {
+        .tap-hint { position:absolute; z-index:3; top:12px; right:12px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(20,20,20,.5); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:#fff; pointer-events:none; transition:opacity .3s; }
+        .tap-hint svg { width:16px; height:16px; animation:tf-press 1.8s ease-in-out infinite; }
+        .tap-hint::after { position:absolute; inset:0; border-radius:50%; content:""; animation:tap-ring 1.8s ease-out infinite; }
+        .is-open > .tap-hint, .was-open > .tap-hint { opacity:0; }
+        .lcard.is-open { grid-column:1/-1; height:auto; min-height:270px; }
+        .logo-row { grid-auto-flow:dense; } .logo-row:has(.is-open) .lcard:last-child { grid-column:auto; height:270px; } .logo-row:has(.is-open) .lcard:last-child .lcard-art { padding:16px 12px 4px; }
+        .lcard.has-use.is-open .lcard-art { display:flex; align-items:center; justify-content:center; gap:14px; padding:20px 16px 8px; }
+        .lcard.has-use.is-open .lcard-art img { flex:0 1 44%; max-width:44%; max-height:150px; transform:none; }
+        .lcard.has-use.is-open .lcard-art img.inuse { display:block; flex:0 1 52%; max-width:52%; height:170px; max-height:none; object-fit:cover; border-radius:16px; filter:none; box-shadow:0 14px 24px -12px rgba(0,0,0,.4); animation:inuse-in .45s cubic-bezier(.2,.8,.2,1) both; }
+        .ptile.has-use.is-open .zoom img:first-child { max-width:44%; }
+        .ptile.has-use.is-open .zoom img.inuse { display:block; max-width:52%; height:100%; object-fit:cover; border-radius:16px; filter:none; box-shadow:0 16px 26px -14px rgba(0,0,0,.45); animation:inuse-in .45s cubic-bezier(.2,.8,.2,1) both; }
+        .ptile.has-use.is-open .use-cap { display:block; }
+        .ptile.is-open .stk { transform:rotate(-3deg) scale(1.04) translateY(-4px); animation:stk-pop .55s cubic-bezier(.3,1.5,.5,1); }
+        .ptile.is-open .stk img { box-shadow:0 0 0 6px #fff; filter:drop-shadow(0 26px 26px rgba(0,0,0,.28)); }
+        .ptile.is-open .stk::after { width:44px; height:44px; }
+      }
+      @keyframes tap-ring { 0%,15% { box-shadow:0 0 0 0 rgba(255,255,255,.7); } 70%,100% { box-shadow:0 0 0 9px rgba(255,255,255,0); } }
       /* Reproductor estilo dashboard */
       .player { display:grid; grid-template-columns:1.7fr 1fr; }
       .player-main { padding:22px; }
@@ -308,25 +328,25 @@
         <section class="cat" id="logotipos">
           <div class="cat-head"><span class="cat-num">01</span><div><h3>Logotipos</h3><p>Identidades visuales para marcas, instituciones y grupos.</p></div><span class="count">6 piezas</span></div>
           <div class="logo-row">
-            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#123a63">
+            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#123a63"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span>
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/posgrado-biociencias.webp" data-gallery="assets/portafolio/logotipos/posgrado-biociencias.webp|Logotipo de Posgrado en Biociencias;assets/portafolio/logotipos/posgrado-uso.webp|Posgrado en Biociencias en uso: logotipo bordado en playera polo" aria-label="Ver Posgrado en Biociencias">
                 <span class="lcard-art"><img class="disc" src="assets/portafolio/logotipos/posgrado-biociencias.webp" alt="Logotipo de Posgrado en Biociencias" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/posgrado-uso.webp" alt="Posgrado en Biociencias en uso: logotipo bordado en playera polo" loading="lazy"></span>
                 <span class="lcard-info"><strong>Posgrado en Biociencias</strong><span>Universidad de Guanajuato</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#5b3a2a">
+            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#5b3a2a"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span>
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/maca.webp" data-gallery="assets/portafolio/logotipos/maca.webp|Logotipo de MaCa;assets/portafolio/logotipos/maca-aplicacion.webp|MaCa en uso: aplicación del logotipo en un pastel" aria-label="Ver MaCa">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/maca.webp" alt="Logotipo de MaCa" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/maca-aplicacion.webp" alt="MaCa en uso: el logotipo como sello en un pastel" loading="lazy"></span>
                 <span class="lcard-info"><strong>MaCa</strong><span>Repostería local</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#113a64">
+            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#113a64"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span>
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/cineteotl.webp" data-gallery="assets/portafolio/logotipos/cineteotl.webp|Logotipo de Cineteotl;assets/portafolio/logotipos/cineteotl-uso.webp|Cineteotl en uso: parche bordado en gorra" aria-label="Ver Cineteotl">
                 <span class="lcard-art"><img src="assets/portafolio/logotipos/cineteotl.webp" alt="Logotipo de Cineteotl" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/cineteotl-uso.webp" alt="Cineteotl en uso: parche bordado en gorra" loading="lazy"></span>
                 <span class="lcard-info"><strong>Cineteotl</strong><span>Grupo Scout</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
-            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#2d1413">
+            <article class="lcard light has-use" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#2d1413"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span>
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/amalia.webp" data-gallery="assets/portafolio/logotipos/amalia.webp|Logotipo de Amalia;assets/portafolio/logotipos/amalia-etiqueta.webp|Amalia en uso: etiqueta textil en una prenda" aria-label="Ver Amalia">
                 <span class="lcard-art"><img class="wide" src="assets/portafolio/logotipos/amalia.webp" alt="Logotipo de Amalia" loading="lazy"><img class="inuse" src="assets/portafolio/logotipos/amalia-etiqueta.webp" alt="Amalia en uso: etiqueta textil en una prenda" loading="lazy"></span>
                 <span class="lcard-info"><strong>Amalia</strong><span>Emprendimiento local</span><em class="lcard-chip">Ver en uso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
@@ -469,15 +489,15 @@
           <div class="print-group">
             <h4 class="print-sub"><span>02</span>Lonas</h4>
             <div class="duo">
-              <div class="ptile has-use"><button class="zoom" data-full="assets/portafolio/impresion/sentinella-flyer.webp" data-gallery="assets/portafolio/impresion/sentinella-flyer.webp|Lona de Sentinella;assets/portafolio/impresion/lona-sentinella-uso.webp|Lona Sentinella en uso: roll-up en el stand"><img src="assets/portafolio/impresion/sentinella-flyer.webp" alt="Lona de Sentinella" loading="lazy"><img class="inuse" src="assets/portafolio/impresion/lona-sentinella-uso.webp" alt="Lona Sentinella en uso: roll-up en el stand" loading="lazy"></button><span class="label">Lona Sentinella</span><span class="use-cap"><b>En uso:</b> roll-up en el stand de Sentinella.</span></div>
-              <div class="ptile has-use"><button class="zoom" data-full="assets/portafolio/impresion/lona-scouts.webp" data-gallery="assets/portafolio/impresion/lona-scouts.webp|Lona Tu pantalla te aísla, Scouts te conecta;assets/portafolio/impresion/lona-scouts-uso.webp|Lona Scouts en uso: instalada en el parque"><img src="assets/portafolio/impresion/lona-scouts.webp" alt="Lona Tu pantalla te aísla, Scouts te conecta" loading="lazy"><img class="inuse" src="assets/portafolio/impresion/lona-scouts-uso.webp" alt="Lona Scouts en uso: instalada en el parque" loading="lazy"></button><span class="label">Lona Scouts</span><span class="use-cap"><b>En uso:</b> lona instalada en el parque.</span></div>
+              <div class="ptile has-use"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span><button class="zoom" data-full="assets/portafolio/impresion/sentinella-flyer.webp" data-gallery="assets/portafolio/impresion/sentinella-flyer.webp|Lona de Sentinella;assets/portafolio/impresion/lona-sentinella-uso.webp|Lona Sentinella en uso: roll-up en el stand"><img src="assets/portafolio/impresion/sentinella-flyer.webp" alt="Lona de Sentinella" loading="lazy"><img class="inuse" src="assets/portafolio/impresion/lona-sentinella-uso.webp" alt="Lona Sentinella en uso: roll-up en el stand" loading="lazy"></button><span class="label">Lona Sentinella</span><span class="use-cap"><b>En uso:</b> roll-up en el stand de Sentinella.</span></div>
+              <div class="ptile has-use"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span><button class="zoom" data-full="assets/portafolio/impresion/lona-scouts.webp" data-gallery="assets/portafolio/impresion/lona-scouts.webp|Lona Tu pantalla te aísla, Scouts te conecta;assets/portafolio/impresion/lona-scouts-uso.webp|Lona Scouts en uso: instalada en el parque"><img src="assets/portafolio/impresion/lona-scouts.webp" alt="Lona Tu pantalla te aísla, Scouts te conecta" loading="lazy"><img class="inuse" src="assets/portafolio/impresion/lona-scouts-uso.webp" alt="Lona Scouts en uso: instalada en el parque" loading="lazy"></button><span class="label">Lona Scouts</span><span class="use-cap"><b>En uso:</b> lona instalada en el parque.</span></div>
             </div>
           </div>
           <div class="print-group">
             <h4 class="print-sub"><span>03</span>Pósters</h4>
             <div class="duo">
-              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/ponteloslentes.webp"><span class="stk"><img src="assets/portafolio/impresion/ponteloslentes.webp" alt="Póster Ponte los lentes, Sentinella" loading="lazy"></span></button><span class="label">Evento Sentinella</span></div>
-              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/cartel-collage.webp"><span class="stk"><img src="assets/portafolio/impresion/cartel-collage.webp" alt="Póster ilustrado en collage" loading="lazy"></span></button><span class="label">Documental - Ojos Inocentes</span></div>
+              <div class="ptile"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span><button class="zoom" data-full="assets/portafolio/impresion/ponteloslentes.webp"><span class="stk"><img src="assets/portafolio/impresion/ponteloslentes.webp" alt="Póster Ponte los lentes, Sentinella" loading="lazy"></span></button><span class="label">Evento Sentinella</span></div>
+              <div class="ptile"><span class="tap-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg></span><button class="zoom" data-full="assets/portafolio/impresion/cartel-collage.webp"><span class="stk"><img src="assets/portafolio/impresion/cartel-collage.webp" alt="Póster ilustrado en collage" loading="lazy"></span></button><span class="label">Documental - Ojos Inocentes</span></div>
             </div>
           </div>
         </section>
@@ -539,6 +559,19 @@
           if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
         });
         viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('v-close')) viewer.close(); });
+
+        (function () {
+          var mq = window.matchMedia('(max-width:900px)');
+          document.addEventListener('click', function (e) {
+            if (!mq.matches) return;
+            var card = e.target.closest('.lcard.has-use, .ptile');
+            document.querySelectorAll('.lcard.is-open, .ptile.is-open').forEach(function (c) { if (c !== card) c.classList.remove('is-open'); });
+            if (!card || card.classList.contains('is-open')) return;
+            e.preventDefault(); e.stopImmediatePropagation();
+            card.classList.add('is-open', 'was-open');
+            if (card.classList.contains('lcard')) setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+          }, true);
+        })();
 
         var mobileQ = window.matchMedia('(max-width:900px)');
         document.querySelectorAll('[data-player]').forEach(function (p) {
