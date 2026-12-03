@@ -107,6 +107,7 @@
       .lcard:hover .lcard-art img, .lcard:focus-within .lcard-art img { max-height:230px; transform:translateY(-34px) scale(1.12); }
       .lcard:hover .lcard-art video { transform:translateY(-22px) scale(1.06); }
       .lcard-art img.disc { border-radius:50%; background:#fff; }
+      .lcard:hover .lcard-art img.wide, .lcard:focus-within .lcard-art img.wide { max-width:88%; transform:translateY(-24px); }
       .lcard-static { cursor:default; }
       .lcard.light .lcard-chip { background:rgba(0,0,0,.07); box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
       .lcard-info { display:flex; flex-direction:column; gap:3px; padding:0 20px 20px; color:var(--card-ink,#fff); }
@@ -254,7 +255,7 @@
             </article>
             <article class="lcard light" style="--bg:linear-gradient(160deg,#ffffff,#f1efee);--card-ink:#2d1413">
               <button class="zoom lcard-btn" data-full="assets/portafolio/logotipos/amalia.webp" aria-label="Ver Amalia">
-                <span class="lcard-art"><img src="assets/portafolio/logotipos/amalia.webp" alt="Logotipo de Amalia" loading="lazy"></span>
+                <span class="lcard-art"><img class="wide" src="assets/portafolio/logotipos/amalia.webp" alt="Logotipo de Amalia" loading="lazy"></span>
                 <span class="lcard-info"><strong>Amalia</strong><span>Marca personal</span><em class="lcard-chip">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></em></span>
               </button>
             </article>
