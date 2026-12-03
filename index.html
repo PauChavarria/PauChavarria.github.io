@@ -177,14 +177,14 @@
       .trifold.open .tf-left { transform:none; transition-delay:0s; }
       .trifold.open .tf-right { transform:none; transition-delay:.75s; }
       .tf-stage { cursor:pointer; transition:transform .3s ease; } .tf-stage:hover { transform:translateY(-4px); } .tf-stage:focus-visible { outline:2px solid #2f6bff; outline-offset:10px; border-radius:8px; }
-      .tf-hint { position:absolute; z-index:5; left:50%; top:50%; display:flex; flex-direction:column; align-items:center; gap:12px; color:#fff; font-size:.8rem; font-weight:600; pointer-events:none; opacity:0; transform:translate(-50%,-50%) translateZ(60px) scale(.92); transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+      .tf-hint { position:absolute; z-index:5; left:50%; top:84%; display:flex; flex-direction:column; align-items:center; gap:7px; color:#fff; font-size:.68rem; font-weight:600; pointer-events:none; opacity:0; transform:translate(-50%,-50%) translateZ(60px) scale(.92); transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
       .tf-hint.is-show { opacity:1; transform:translate(-50%,-50%) translateZ(60px) scale(1); }
-      .tf-tap { position:relative; display:grid; place-items:center; width:62px; height:62px; border-radius:50%; background:rgba(20,20,20,.42); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:#fff; }
-      .tf-tap svg { width:32px; height:32px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); animation:tf-press 1.8s ease-in-out infinite; }
+      .tf-tap { position:relative; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:rgba(20,20,20,.42); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:#fff; }
+      .tf-tap svg { width:21px; height:21px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); animation:tf-press 1.8s ease-in-out infinite; }
       .tf-tap::after { position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 0 rgba(255,255,255,.7); content:""; animation:tf-ring 1.8s ease-out infinite; }
-      .tf-hint-text { padding:6px 12px; border-radius:100px; background:rgba(20,20,20,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); white-space:nowrap; }
+      .tf-hint-text { padding:4px 10px; border-radius:100px; background:rgba(20,20,20,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); white-space:nowrap; }
       @keyframes tf-press { 0%,55%,100% { transform:translate(0,0) scale(1); } 20% { transform:translate(1px,2px) scale(.86); } }
-      @keyframes tf-ring { 0%,15% { box-shadow:0 0 0 0 rgba(255,255,255,.7); } 70%,100% { box-shadow:0 0 0 18px rgba(255,255,255,0); } }
+      @keyframes tf-ring { 0%,15% { box-shadow:0 0 0 0 rgba(255,255,255,.7); } 70%,100% { box-shadow:0 0 0 11px rgba(255,255,255,0); } }
       @media (prefers-reduced-motion:reduce) { .tf-tap svg, .tf-tap::after { animation:none; } }
       .tf-controls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin-top:26px; }
       .tf-controls button { display:inline-flex; width:auto; height:auto; align-items:center; padding:11px 18px; white-space:nowrap; border:0; border-radius:100px; background:#1f1f1f; color:#fff; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
@@ -618,10 +618,11 @@
           var verb = window.matchMedia('(hover:hover) and (pointer:fine)').matches ? 'Haz clic para ' : 'Toca para ';
           function set(open) { t.classList.toggle('open', open); hint.textContent = verb + (open ? 'cerrar' : 'abrir'); show(open ? 3200 : 0); stage.setAttribute('aria-label', open ? 'Cerrar tríptico' : 'Abrir tríptico'); }
           var box = t.querySelector('.tf-hint'), timer;
-          function show(ms) { clearTimeout(timer); box.classList.add('is-show'); if (ms) timer = setTimeout(function () { box.classList.remove('is-show'); }, ms); }
+          var done = false;
+          function show(ms) { clearTimeout(timer); if (done) { box.classList.remove('is-show'); return; } box.classList.add('is-show'); if (ms) timer = setTimeout(function () { box.classList.remove('is-show'); }, ms); }
           stage.addEventListener('mouseenter', function () { show(0); });
           stage.addEventListener('mouseleave', function () { if (t.classList.contains('open')) show(900); });
-          function flip() { set(!t.classList.contains('open')); }
+          function flip() { var open = !t.classList.contains('open'); if (!open) done = true; set(open); }
           stage.addEventListener('click', flip);
           stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
           set(false);
