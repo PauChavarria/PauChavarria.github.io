@@ -305,9 +305,56 @@
       .works-foot a { padding:14px 26px; border-radius:100px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 16px 30px -12px rgba(47,123,255,.8); color:#fff; font-weight:600; }
       @media (max-width:900px) { .phones { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:18px 14px; padding:22px 16px; } .phone { width:auto; } .phone:nth-child(5):last-child { grid-column:1/-1; justify-self:center; width:calc(50% - 7px); } .playlist li { scroll-margin-top:84px; } .now { flex-wrap:wrap; align-items:baseline; gap:2px 10px; } .playlist li > .player-main { padding:14px 0 8px; animation:inuse-in .4s cubic-bezier(.2,.8,.2,1) both; } .social-row,.player { grid-template-columns:1fr; } .playlist { padding:0 22px 22px; } .bento { grid-template-columns:repeat(2,1fr); grid-auto-rows:170px; } .t-a,.t-b,.t-c,.t-d,.t-e,.t-f { grid-column:span 1; grid-row:span 2; } .t-a { grid-row:span 3; } .t-b,.t-e,.t-f { grid-column:span 2; } }
       @media (max-width:600px) { .works { padding-top:90px; } .cat-nav { flex-wrap:nowrap; justify-content:flex-start; width:auto; margin-top:50px; overflow-x:auto; scrollbar-width:none; } .cat-nav::-webkit-scrollbar { display:none; } .cat-nav a { flex:none; padding:8px 12px; font-size:.74rem; } .cat-head { flex-wrap:wrap; } .cat-head .count { margin-left:0; } .posts { grid-template-columns:repeat(2,1fr); } .posts .p,.posts .p:nth-child(4),.posts .p:nth-child(5) { grid-column:auto; } .posts .p.wide2 { grid-column:1/-1; } }
+      /* Menú superior */
+      .site-head { position:fixed; z-index:50; top:12px; left:50%; display:flex; align-items:center; gap:18px; width:min(1180px, calc(100% - 24px)); padding:8px 8px 8px 18px; border:1px solid rgba(0,0,0,.06); border-radius:100px; background:rgba(255,255,255,.72); backdrop-filter:blur(18px) saturate(1.6); -webkit-backdrop-filter:blur(18px) saturate(1.6); box-shadow:0 14px 40px -20px rgba(30,60,120,.35); font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif; transform:translateX(-50%); transition:box-shadow .3s, background .3s; }
+      .site-head.is-scrolled { background:rgba(255,255,255,.86); box-shadow:0 18px 44px -18px rgba(30,60,120,.45); }
+      .brand { display:flex; flex:none; align-items:center; gap:10px; color:#1f1f1f; font-size:.92rem; font-weight:700; letter-spacing:-.02em; }
+      .brand i { display:grid; place-items:center; width:30px; height:30px; border-radius:10px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 8px 16px -8px rgba(47,123,255,.9); color:#fff; font-size:.72rem; font-style:normal; font-weight:700; letter-spacing:0; }
+      .site-nav { display:flex; flex:1; justify-content:center; gap:2px; }
+      .site-nav a { padding:9px 14px; border-radius:100px; color:#555; font-size:.82rem; font-weight:500; white-space:nowrap; transition:background .2s, color .2s; }
+      .site-nav a:hover { background:rgba(0,0,0,.05); color:#1f1f1f; }
+      .site-nav a.is-active { background:#1f1f1f; color:#fff; }
+      .contact-btn { display:inline-flex; flex:none; align-items:center; gap:8px; padding:10px 18px; border-radius:100px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 12px 24px -10px rgba(47,123,255,.85); color:#fff; font-size:.84rem; font-weight:600; transition:transform .2s; }
+      .contact-btn:hover { transform:translateY(-1px); }
+      .contact-btn svg { width:16px; height:16px; }
+      .menu-btn { display:none; flex:none; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; background:rgba(0,0,0,.05); color:#1f1f1f; cursor:pointer; }
+      .menu-btn span, .menu-btn span::before, .menu-btn span::after { position:relative; display:block; width:16px; height:2px; border-radius:2px; background:currentColor; transition:transform .3s, background .3s; }
+      .menu-btn span::before, .menu-btn span::after { position:absolute; left:0; content:""; }
+      .menu-btn span::before { top:-5px; } .menu-btn span::after { top:5px; }
+      .site-head.is-open .menu-btn span { background:transparent; }
+      .site-head.is-open .menu-btn span::before { transform:translateY(5px) rotate(45deg); }
+      .site-head.is-open .menu-btn span::after { transform:translateY(-5px) rotate(-45deg); }
+      .cat-nav { position:relative; top:auto; }
+      .cat { scroll-margin-top:84px; }
+      .works-foot { scroll-margin-top:120px; }
+      .works-foot .mail { margin-top:16px; color:#666; font-size:.9rem; }
+      .works-foot .mail a { padding:0; background:none; box-shadow:none; color:var(--sky); font-weight:600; }
+      @media (max-width:900px) {
+        .site-head { flex-wrap:wrap; gap:8px; padding:6px 6px 6px 14px; border-radius:26px; }
+        .brand { flex:1; }
+        .menu-btn { display:grid; }
+        .contact-btn { padding:9px 14px; font-size:.8rem; }
+        .site-nav { order:3; display:none; flex:1 1 100%; flex-direction:column; gap:2px; padding:6px 2px 4px; }
+        .site-head.is-open .site-nav { display:flex; animation:fade-in .3s both; }
+        .site-nav a { padding:12px 14px; font-size:.95rem; }
+      }
+      @media (max-width:380px) { .brand b { display:none; } }
     </style>
   </head>
   <body>
+    <header class="site-head" id="top">
+      <a class="brand" href="#inicio" aria-label="Paulina Chavarría, inicio"><i>PC</i><b>Paulina Chavarría</b></a>
+      <nav class="site-nav" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#logotipos">Logotipos</a>
+        <a href="#redes">Redes sociales</a>
+        <a href="#animacion">Animación</a>
+        <a href="#impresion">Impresión</a>
+        <a href="#video">Edición de video</a>
+      </nav>
+      <a class="contact-btn" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Contacto</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </header>
     <main>
       <section class="works" id="inicio" aria-label="Portafolio de Paulina Chavarría">
         <header class="works-head">
@@ -521,7 +568,7 @@
           </div>
         </section>
 
-        <div class="works-foot"><h3>¿Hacemos algo juntos?</h3><a href="mailto:chavarria.paum@gmail.com">Escríbeme</a></div>
+        <div class="works-foot" id="contacto"><h3>¿Hacemos algo juntos?</h3><a href="mailto:chavarria.paum@gmail.com">Escríbeme</a><p class="mail">o escríbeme directo a <a href="mailto:chavarria.paum@gmail.com">chavarria.paum@gmail.com</a></p></div>
       </section>
       <dialog class="viewer" id="viewer"><button type="button" class="v-close" aria-label="Cerrar">✕</button><button type="button" class="v-nav v-prev" aria-label="Imagen anterior">‹</button><img alt=""><button type="button" class="v-nav v-next" aria-label="Imagen siguiente">›</button></dialog>
     </main>
@@ -671,7 +718,13 @@
           }
         });
 
-        var links = document.querySelectorAll('.cat-nav a');
+        var head = document.querySelector('.site-head'), menuBtn = head.querySelector('.menu-btn');
+        menuBtn.addEventListener('click', function () { var o = head.classList.toggle('is-open'); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); });
+        head.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { head.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); }); });
+        function onScroll() { head.classList.toggle('is-scrolled', window.scrollY > 20); }
+        window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+        var links = document.querySelectorAll('.cat-nav a, .site-nav a');
         if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
@@ -679,6 +732,7 @@
             });
           }, { rootMargin: '-45% 0px -50% 0px' });
           document.querySelectorAll('.cat').forEach(function (s) { io.observe(s); });
+          new IntersectionObserver(function (en) { if (en[0].isIntersecting) links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#inicio'); }); }, { rootMargin: '-45% 0px -50% 0px' }).observe(document.querySelector('.works-head'));
         }
       })();
     </script>
