@@ -368,6 +368,22 @@
       .to-top:hover { transform:translateY(-2px); }
       .to-top svg { width:22px; height:22px; }
       @media (max-width:600px) { .to-top { right:14px; bottom:14px; width:44px; height:44px; } }
+      .rc { transition:opacity .25s ease; }
+      .phone:not(.ui-full) .rc { padding:0 0 12px 12px; background:none; pointer-events:none; }
+      .phone:not(.ui-full) .rc > :not(.rc-play) { display:none; }
+      .phone:not(.ui-full) .rc .rc-play { pointer-events:auto; box-shadow:0 6px 16px -6px rgba(0,0,0,.5); }
+      .phone.is-playing:not(.ui-full) .rc { opacity:0; }
+      .phone.is-playing:not(.ui-full) .rc .rc-play { pointer-events:none; }
+      .phone.ui-full .rc { animation:fade-in .2s both; }
+      @media (max-width:700px) {
+        .reel-dialog { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; border-radius:0; background:#000; }
+        .reel-dialog .cv-top { background:#111; border-color:rgba(255,255,255,.08); padding-top:max(10px, env(safe-area-inset-top)); }
+        .reel-dialog .cv-top strong { color:#fff; }
+        .reel-dialog .cv-close { background:rgba(255,255,255,.14); color:#fff; }
+        .reel-dialog .reel-frame { flex:1; aspect-ratio:auto; }
+        .reel-dialog .reel-tip { display:block; }
+      }
+      .reel-tip { display:none; margin:0; padding:10px 16px max(14px, env(safe-area-inset-bottom)); background:#111; color:rgba(255,255,255,.6); font-size:.78rem; text-align:center; }
       .works-foot { scroll-margin-top:40px; }
       .works-foot h3 { margin-bottom:10px; }
       .foot-sub { margin:0 0 24px; color:#777; font-size:1.05rem; font-weight:500; }
@@ -384,16 +400,17 @@
       <a class="contact-btn" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Contacto</a>
     </header>
     <dialog class="cv-dialog" aria-label="Currículum de Paulina Chavarría">
-      <div class="cv-top"><strong>Currículum</strong><a class="cv-dl" href="assets/cv/PaulinChavarria_CV.pdf" download="PaulinChavarría_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar CV</a><button type="button" class="cv-close" aria-label="Cerrar">×</button></div>
+      <div class="cv-top"><strong>Currículum</strong><a class="cv-dl" href="assets/cv/PaulinChavarria_CV.pdf" download="PaulinChavarría_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar CV</a><button type="button" class="cv-close" aria-label="Cerrar" autofocus>×</button></div>
       <div class="cv-page"><img src="assets/cv/cv-preview.webp" alt="Currículum de Paulina Noemí Martínez Chavarría, Artista Digital y Diseñadora Multimedia" loading="lazy" width="1446" height="1868"></div>
     </dialog>
     <dialog class="cv-dialog pf-dialog" aria-label="Portafolio de Paulina Chavarría">
-      <div class="cv-top"><strong>Portafolio</strong><a class="cv-dl" href="assets/portafolio-pdf/Portafolio.pdf" download="Portafolio_PaulinaChavarría.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar portafolio</a><button type="button" class="cv-close" aria-label="Cerrar">×</button></div>
+      <div class="cv-top"><strong>Portafolio</strong><a class="cv-dl" href="assets/portafolio-pdf/Portafolio.pdf" download="Portafolio_PaulinaChavarría.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar portafolio</a><button type="button" class="cv-close" aria-label="Cerrar" autofocus>×</button></div>
       <div class="cv-page pf-pages"><img src="assets/portafolio-pdf/pagina-01.webp" alt="Portafolio, página 1" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-02.webp" alt="Portafolio, página 2" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-03.webp" alt="Portafolio, página 3" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-04.webp" alt="Portafolio, página 4" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-05.webp" alt="Portafolio, página 5" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-06.webp" alt="Portafolio, página 6" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-07.webp" alt="Portafolio, página 7" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-08.webp" alt="Portafolio, página 8" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-09.webp" alt="Portafolio, página 9" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-10.webp" alt="Portafolio, página 10" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-11.webp" alt="Portafolio, página 11" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-12.webp" alt="Portafolio, página 12" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-13.webp" alt="Portafolio, página 13" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-14.webp" alt="Portafolio, página 14" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-15.webp" alt="Portafolio, página 15" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-16.webp" alt="Portafolio, página 16" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-17.webp" alt="Portafolio, página 17" loading="lazy" width="1600" height="900"><img src="assets/portafolio-pdf/pagina-18.webp" alt="Portafolio, página 18" loading="lazy" width="1600" height="900"></div>
     </dialog>
     <dialog class="cv-dialog reel-dialog" aria-label="Demo reel 2026">
-      <div class="cv-top"><strong>Demo reel 2026</strong><a class="cv-dl" href="https://drive.google.com/file/d/1ZmGOZoEHhjSzwtPwDxS4rVu23bTfZW-R/view?usp=sharing" target="_blank" rel="noopener">Abrir en Drive</a><button type="button" class="cv-close" aria-label="Cerrar">×</button></div>
+      <div class="cv-top"><strong>Demo reel 2026</strong><a class="cv-dl" href="https://drive.google.com/file/d/1ZmGOZoEHhjSzwtPwDxS4rVu23bTfZW-R/view?usp=sharing" target="_blank" rel="noopener">Abrir en Drive</a><button type="button" class="cv-close" aria-label="Cerrar" autofocus>×</button></div>
       <div class="reel-frame"><iframe data-src="https://drive.google.com/file/d/1ZmGOZoEHhjSzwtPwDxS4rVu23bTfZW-R/preview" title="Demo reel 2026" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+      <p class="reel-tip">Gira tu teléfono para verlo en grande</p>
     </dialog>
     <button type="button" class="to-top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
     <main>
@@ -741,10 +758,14 @@
             } else v.pause();
           }
           function sync() { var p = v.duration ? v.currentTime / v.duration * 1000 : 0; if (!dragging) seek.value = p; seek.style.setProperty('--p', p / 10 + '%'); time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration); }
-          play.addEventListener('click', toggle); v.addEventListener('click', toggle);
+          var ph = v.parentNode, hideT;
+          function showUI() { ph.classList.add('ui-full'); clearTimeout(hideT); if (!v.paused) hideT = setTimeout(function () { ph.classList.remove('ui-full'); }, 2800); }
+          play.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+          v.addEventListener('click', function () { if (v.paused) toggle(); else if (ph.classList.contains('ui-full')) { clearTimeout(hideT); ph.classList.remove('ui-full'); } else showUI(); });
+          bar.addEventListener('pointerdown', function () { if (ph.classList.contains('ui-full')) showUI(); });
           v.addEventListener('dblclick', function (e) { e.preventDefault(); });
-          v.addEventListener('play', function () { play.innerHTML = PAUSE; play.setAttribute('aria-label', 'Pausar'); });
-          v.addEventListener('pause', function () { play.innerHTML = PLAY; play.setAttribute('aria-label', 'Reproducir'); });
+          v.addEventListener('play', function () { play.innerHTML = PAUSE; play.setAttribute('aria-label', 'Pausar'); ph.classList.add('is-playing'); ph.classList.remove('ui-full'); });
+          v.addEventListener('pause', function () { if (dragging) return; play.innerHTML = PLAY; play.setAttribute('aria-label', 'Reproducir'); ph.classList.remove('is-playing', 'ui-full'); clearTimeout(hideT); });
           v.addEventListener('volumechange', function () { mute.innerHTML = v.muted ? SOUND_OFF : SOUND_ON; mute.setAttribute('aria-label', v.muted ? 'Activar sonido' : 'Silenciar'); });
           mute.addEventListener('click', function () { v.muted = !v.muted; started = true; });
           v.addEventListener('timeupdate', sync); v.addEventListener('loadedmetadata', sync);
