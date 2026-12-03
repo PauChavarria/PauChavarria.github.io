@@ -255,7 +255,7 @@
       .phones { display:flex; justify-content:center; align-items:center; gap:22px; padding:28px 22px; }
       .phone { width:min(30%,200px); padding:6px; border-radius:22px; background:#151515; box-shadow:0 30px 50px -20px rgba(0,0,0,.45); }
       .phone:nth-child(odd){ transform:rotate(-0.8deg); } .phone:nth-child(even){ transform:rotate(0.8deg); }
-      @media (min-width:901px) { .social-row .phones { display:grid; grid-template-columns:1fr 1fr; justify-items:center; align-content:space-evenly; height:calc(100% - 52px); gap:26px 18px; padding:26px 22px; } .social-row .phone { width:min(88%,180px); } .social-row .phone:nth-child(odd){ transform:rotate(-0.8deg); } .social-row .phone:nth-child(even){ transform:rotate(0.8deg); } .social-row .phone:nth-child(5){ grid-column:1/-1; } }
+      @media (min-width:901px) { .social-row .phones { display:grid; grid-template-columns:repeat(6,1fr); justify-items:center; align-content:space-evenly; height:calc(100% - 52px); gap:26px 12px; padding:26px 18px; } .social-row .phone { grid-column:span 2; width:min(94%,150px); } .social-row .phone:nth-child(4){ grid-column:2/4; } .social-row .phone:nth-child(5){ grid-column:4/6; } .social-row .phone:nth-child(odd){ transform:rotate(-0.8deg); } .social-row .phone:nth-child(even){ transform:rotate(0.8deg) translateY(12px); } }
       .phone video { display:block; width:100%; height:auto; border-radius:16px; object-fit:contain; background:#000; }
       /* Toque en celular */
       .tap-hint { display:none; }
