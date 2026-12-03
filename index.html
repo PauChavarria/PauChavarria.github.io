@@ -332,6 +332,24 @@
       .contact-btn { display:inline-flex; flex:none; align-items:center; gap:8px; padding:10px 18px; border-radius:100px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 12px 24px -10px rgba(47,123,255,.85); color:#fff; font-size:.84rem; font-weight:600; transition:transform .2s; }
       .contact-btn:hover { transform:translateY(-1px); }
       .contact-btn svg { width:16px; height:16px; }
+      .head-actions { display:flex; align-items:center; gap:8px; }
+      .cv-btn { display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border:1px solid rgba(0,0,0,.08); border-radius:100px; background:rgba(255,255,255,.85); box-shadow:0 8px 20px -14px rgba(30,60,120,.5); color:#1f1f1f; font:inherit; font-size:.84rem; font-weight:600; cursor:pointer; transition:transform .2s; }
+      .cv-btn:hover { transform:translateY(-1px); }
+      .cv-btn svg { width:16px; height:16px; color:var(--sky); }
+      .cv-dialog { width:min(820px, calc(100% - 24px)); max-height:calc(100% - 24px); padding:0; border:0; border-radius:24px; background:#f4f5f8; box-shadow:0 40px 90px -30px rgba(0,0,0,.6); font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif; overflow:hidden; }
+      .cv-dialog[open] { display:flex; flex-direction:column; animation:cv-in .35s cubic-bezier(.2,.8,.2,1); }
+      .cv-dialog::backdrop { background:rgba(15,20,35,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+      .cv-top { display:flex; align-items:center; gap:10px; padding:12px 12px 12px 22px; border-bottom:1px solid rgba(0,0,0,.06); background:#fff; }
+      .cv-top strong { flex:1; color:#1f1f1f; font-size:.95rem; }
+      .cv-dl { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:100px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 10px 22px -10px rgba(47,123,255,.85); color:#fff; font-size:.84rem; font-weight:600; }
+      .cv-dl svg { width:16px; height:16px; }
+      .cv-close { display:grid; place-items:center; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:rgba(0,0,0,.06); color:#333; font-size:1.4rem; line-height:1; cursor:pointer; }
+      .cv-page { overflow:auto; padding:18px; }
+      .cv-page img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 18px 40px -20px rgba(0,0,0,.4); }
+      @keyframes cv-in { from { opacity:0; transform:translateY(16px) scale(.98); } to { opacity:1; transform:none; } }
+      .credits a { color:inherit; text-decoration:underline; text-decoration-color:rgba(47,123,255,.45); text-underline-offset:3px; }
+      .credits a:hover { color:var(--sky); }
+      @media (max-width:600px) { .cv-btn { padding:8px 12px; font-size:.8rem; } .head-actions { gap:6px; } .cv-page { padding:10px; } .cv-top { padding:10px 10px 10px 16px; } }
       .works-foot { scroll-margin-top:40px; }
       .works-foot h3 { margin-bottom:10px; }
       .foot-sub { margin:0 0 24px; color:#777; font-size:1.05rem; font-weight:500; }
@@ -345,14 +363,19 @@
   <body>
     <header class="site-head" id="top">
       <a class="brand" href="#inicio">Portafolio</a>
-      <a class="contact-btn" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Contacto</a>
+      <div class="head-actions"><button type="button" class="cv-btn" data-cv-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Ver CV</button>
+      <a class="contact-btn" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Contacto</a></div>
     </header>
+    <dialog class="cv-dialog" aria-label="Currículum de Paulina Chavarría">
+      <div class="cv-top"><strong>Currículum</strong><a class="cv-dl" href="assets/cv/PaulinChavarria_CV.pdf" download="PaulinChavarría_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar CV</a><button type="button" class="cv-close" aria-label="Cerrar">×</button></div>
+      <div class="cv-page"><img src="assets/cv/cv-preview.webp" alt="Currículum de Paulina Noemí Martínez Chavarría, Artista Digital y Diseñadora Multimedia" loading="lazy" width="1446" height="1868"></div>
+    </dialog>
     <main>
       <section class="works" id="inicio" aria-label="Portafolio de Paulina Chavarría">
         <header class="works-head">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>5 áreas de trabajo</span>
           <h1 class="works-title"><span>Paulina</span><span class="ghost">Chavarría</span><span class="select-box"><span class="glass-word"><b>Artista Digital</b></span><i></i><i></i><i></i><i></i><svg class="sel-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17.2l4.6-4.4 3 6.7 3-1.3-3-6.6h6.4z" fill="#1f1f1f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></h1>
-          <span class="note-tag">*diseño, motion &amp; video</span>
+          <span class="note-tag">diseño, motion &amp; video</span>
         </header>
 
         <nav class="cat-nav" aria-label="Categorías de proyectos">
@@ -549,7 +572,7 @@
               <video controls playsinline preload="none" src="assets/portafolio/video/carroelectrico-concreditos.mp4" poster="assets/portafolio/video/carroelectrico-concreditos-poster.webp"></video>
               <div class="now"><strong data-title>Carro eléctrico</strong><span data-sub>Video institucional · 2:26</span></div>
               <p class="desc" data-desc>Video institucional sobre el desarrollo de un carro eléctrico.</p>
-              <div class="credits" data-credits><span><b>Colaboradores</b>Fernando Cortés y Clara Aguilera</span><span><b>Mi parte</b>Edición y presentación</span></div>
+              <div class="credits" data-credits><span><b>Colaboradores</b><a href="https://fernandocortes.dev/#top" target="_blank" rel="noopener">Fernando Cortés</a> y Clara Aguilera</span><span><b>Mi parte</b>Edición y presentación</span></div>
             </div>
             <ul class="playlist">
               <li><button class="is-on" data-src="assets/portafolio/video/carroelectrico-concreditos.mp4" data-poster="assets/portafolio/video/carroelectrico-concreditos-poster.webp" data-sub="Video institucional · 2:26" data-desc="Video institucional sobre el desarrollo de un carro eléctrico." data-credits="Colaboradores|Fernando Cortés y Clara Aguilera;Mi parte|Edición y presentación"><img src="assets/portafolio/video/carroelectrico-concreditos-poster.webp" alt="" loading="lazy"><span class="meta"><strong>Carro eléctrico</strong><small>Video institucional</small></span><time>2:26</time></button></li>
@@ -649,7 +672,15 @@
               cred.innerHTML = '';
               (b.dataset.credits || '').split(';').filter(Boolean).forEach(function (c) {
                 var parts = c.split('|'), sp = document.createElement('span'), bb = document.createElement('b');
-                bb.textContent = parts[0]; sp.appendChild(bb); sp.appendChild(document.createTextNode(parts[1] || '')); cred.appendChild(sp);
+                bb.textContent = parts[0]; sp.appendChild(bb);
+                var txt = parts[1] || '', LINKS = { 'Fernando Cortés': 'https://fernandocortes.dev/#top' };
+                Object.keys(LINKS).forEach(function (n) {
+                  var i = txt.indexOf(n); if (i < 0) return;
+                  sp.appendChild(document.createTextNode(txt.slice(0, i)));
+                  var a = document.createElement('a'); a.href = LINKS[n]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; sp.appendChild(a);
+                  txt = txt.slice(i + n.length);
+                });
+                sp.appendChild(document.createTextNode(txt)); cred.appendChild(sp);
               });
               cred.hidden = !cred.children.length;
               video.play().catch(function () {});
@@ -727,6 +758,11 @@
             el.classList.add('reveal'); ro.observe(el);
           });
         })();
+
+        var cvd = document.querySelector('.cv-dialog');
+        document.querySelectorAll('[data-cv-open]').forEach(function (b) { b.addEventListener('click', function () { cvd.showModal(); }); });
+        cvd.querySelector('.cv-close').addEventListener('click', function () { cvd.close(); });
+        cvd.addEventListener('click', function (e) { if (e.target === cvd) cvd.close(); });
 
         var links = document.querySelectorAll('.cat-nav a');
         if ('IntersectionObserver' in window) {
