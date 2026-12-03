@@ -133,9 +133,18 @@
       .print-sub { display:flex; align-items:center; gap:10px; margin:0 0 18px; color:#333; font-size:1.05rem; font-weight:600; letter-spacing:-.02em; }
       .print-sub span { display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:rgba(47,123,255,.12); color:var(--sky); font-size:.72rem; font-weight:700; }
       .duo { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-      .ptile { position:relative; overflow:hidden; height:560px; border-radius:26px; background:linear-gradient(180deg,#f6f6f4,#ecebe7); box-shadow:var(--soft); }
-      .ptile .zoom { height:100%; padding:26px; }
-      .ptile .zoom img { object-fit:contain; filter:drop-shadow(0 18px 24px rgba(0,0,0,.18)); }
+      .duo { display:flex; max-width:900px; margin:0 auto; }
+      .ptile { position:relative; flex:1 1 0; min-width:0; overflow:hidden; height:380px; border-radius:26px; background:linear-gradient(180deg,#f6f6f4,#ecebe7); box-shadow:var(--soft); transition:flex .5s cubic-bezier(.2,.8,.2,1); }
+      .ptile .zoom { display:flex; align-items:center; justify-content:center; gap:16px; height:100%; padding:22px 22px 54px; }
+      .ptile .zoom img { width:auto; max-width:100%; height:auto; max-height:100%; object-fit:contain; filter:drop-shadow(0 14px 20px rgba(0,0,0,.18)); }
+      .ptile .zoom:hover img { transform:none; }
+      .ptile .zoom img.inuse { display:none; }
+      .ptile .use-cap { position:absolute; right:16px; bottom:22px; display:none; max-width:46%; color:#444; font-size:.74rem; text-align:right; }
+      .ptile.has-use:hover, .ptile.has-use:focus-within { flex-grow:2.2; }
+      .ptile.has-use:hover .zoom img:first-child, .ptile.has-use:focus-within .zoom img:first-child { max-width:44%; }
+      .ptile.has-use:hover .zoom img.inuse, .ptile.has-use:focus-within .zoom img.inuse { display:block; max-width:52%; height:100%; object-fit:cover; border-radius:16px; filter:none; box-shadow:0 16px 26px -14px rgba(0,0,0,.45); animation:inuse-in .45s cubic-bezier(.2,.8,.2,1) both; }
+      .ptile.has-use:hover .use-cap, .ptile.has-use:focus-within .use-cap { display:block; animation:fade-in .4s .1s both; }
+      @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
       .ptile .label { position:absolute; left:16px; bottom:16px; display:flex; align-items:center; gap:8px; padding:8px 13px; border-radius:100px; background:rgba(255,255,255,.88); box-shadow:0 6px 18px -8px rgba(0,0,0,.3); font-size:.76rem; font-weight:600; pointer-events:none; }
       .ptile .label::before { width:7px; height:7px; border-radius:50%; background:var(--sky); content:""; }
       .trifold { padding:40px 20px 26px; border-radius:30px; background:radial-gradient(120% 90% at 50% 0,#ffffff,#eeede9); box-shadow:var(--soft); }
@@ -154,7 +163,7 @@
       .tf-controls button { display:inline-flex; width:auto; height:auto; align-items:center; padding:11px 18px; white-space:nowrap; border:0; border-radius:100px; background:#1f1f1f; color:#fff; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
       .tf-controls .tf-zoom { background:#fff; color:#222; box-shadow:inset 0 0 0 1px rgba(0,0,0,.1); }
       .tf-controls .tf-zoom img { display:none; }
-      @media (max-width:700px) { .duo { grid-template-columns:1fr; } .ptile { height:440px; } .trifold { padding:26px 10px 20px; } }
+      @media (max-width:700px) { .duo { flex-direction:column; } .ptile { flex:none; height:360px; } .trifold { padding:26px 10px 20px; } }
       @media (prefers-reduced-motion:reduce) { .tf-panel { transition:none; } }
       /* Impresión: bento */
       .bento { display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:150px; gap:18px; }
@@ -319,8 +328,8 @@
           <div class="print-group">
             <h4 class="print-sub"><span>02</span>Lonas</h4>
             <div class="duo">
-              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/lona-scouts.webp"><img src="assets/portafolio/impresion/lona-scouts.webp" alt="Lona Tu pantalla te aísla, Scouts te conecta" loading="lazy"></button><span class="label">Lona Scouts</span></div>
-              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/sentinella-flyer.webp"><img src="assets/portafolio/impresion/sentinella-flyer.webp" alt="Lona de Sentinella" loading="lazy"></button><span class="label">Lona Sentinella</span></div>
+              <div class="ptile has-use"><button class="zoom" data-full="assets/portafolio/impresion/lona-scouts.webp" data-gallery="assets/portafolio/impresion/lona-scouts.webp|Lona Tu pantalla te aísla, Scouts te conecta;assets/portafolio/impresion/lona-scouts-uso.webp|Lona Scouts en uso: instalada en el parque"><img src="assets/portafolio/impresion/lona-scouts.webp" alt="Lona Tu pantalla te aísla, Scouts te conecta" loading="lazy"><img class="inuse" src="assets/portafolio/impresion/lona-scouts-uso.webp" alt="Lona Scouts en uso: instalada en el parque" loading="lazy"></button><span class="label">Lona Scouts</span><span class="use-cap"><b>En uso:</b> lona instalada en el parque.</span></div>
+              <div class="ptile has-use"><button class="zoom" data-full="assets/portafolio/impresion/sentinella-flyer.webp" data-gallery="assets/portafolio/impresion/sentinella-flyer.webp|Lona de Sentinella;assets/portafolio/impresion/lona-sentinella-uso.webp|Lona Sentinella en uso: roll-up en el stand"><img src="assets/portafolio/impresion/sentinella-flyer.webp" alt="Lona de Sentinella" loading="lazy"><img class="inuse" src="assets/portafolio/impresion/lona-sentinella-uso.webp" alt="Lona Sentinella en uso: roll-up en el stand" loading="lazy"></button><span class="label">Lona Sentinella</span><span class="use-cap"><b>En uso:</b> roll-up en el stand de Sentinella.</span></div>
             </div>
           </div>
           <div class="print-group">
