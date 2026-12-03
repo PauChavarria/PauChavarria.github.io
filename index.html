@@ -128,6 +128,34 @@
       .lcard-chip svg { width:12px; height:12px; }
       .lcard:hover .lcard-chip, .lcard:focus-within .lcard-chip { opacity:1; transform:none; }
       @media (max-width:900px) { .logo-row { height:auto; overflow-x:auto; padding:30px 6px 20px; scroll-snap-type:x mandatory; scrollbar-width:none; } .logo-row::-webkit-scrollbar { display:none; } .lcard, .lcard:hover, .lcard:focus-within { flex:0 0 62%; height:340px; scroll-snap-align:center; } .lcard-chip { opacity:1; transform:none; } .lcard:hover .lcard-art img { transform:none; max-height:150px; } }
+      /* Impresión: grupos de 2 y tríptico 3D */
+      .print-group + .print-group { margin-top:56px; }
+      .print-sub { display:flex; align-items:center; gap:10px; margin:0 0 18px; color:#333; font-size:1.05rem; font-weight:600; letter-spacing:-.02em; }
+      .print-sub span { display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:rgba(47,123,255,.12); color:var(--sky); font-size:.72rem; font-weight:700; }
+      .duo { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+      .ptile { position:relative; overflow:hidden; height:560px; border-radius:26px; background:linear-gradient(180deg,#f6f6f4,#ecebe7); box-shadow:var(--soft); }
+      .ptile .zoom { height:100%; padding:26px; }
+      .ptile .zoom img { object-fit:contain; filter:drop-shadow(0 18px 24px rgba(0,0,0,.18)); }
+      .ptile .label { position:absolute; left:16px; bottom:16px; display:flex; align-items:center; gap:8px; padding:8px 13px; border-radius:100px; background:rgba(255,255,255,.88); box-shadow:0 6px 18px -8px rgba(0,0,0,.3); font-size:.76rem; font-weight:600; pointer-events:none; }
+      .ptile .label::before { width:7px; height:7px; border-radius:50%; background:var(--sky); content:""; }
+      .trifold { padding:40px 20px 26px; border-radius:30px; background:radial-gradient(120% 90% at 50% 0,#ffffff,#eeede9); box-shadow:var(--soft); }
+      .tf-stage { display:grid; grid-template-columns:537fr 520fr 535fr; width:min(100%,760px); margin:0 auto; aspect-ratio:1592/1237; perspective:2400px; transform-style:preserve-3d; }
+      .tf-panel { position:relative; transform-style:preserve-3d; transition:transform 1s cubic-bezier(.55,.05,.25,1); }
+      .tf-face { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#f4f2ee; box-shadow:0 22px 40px -22px rgba(0,0,0,.45); }
+      .tf-face img { display:block; width:100%; height:100%; object-fit:cover; }
+      .tf-back { transform:rotateY(180deg); }
+      .tf-left { transform-origin:right center; transform:translateZ(3px) rotateY(180deg); transition-delay:.8s; }
+      .tf-right { transform-origin:left center; transform:translateZ(1.5px) rotateY(-180deg); transition-delay:0s; }
+      .tf-left .tf-face:first-child::after, .tf-right .tf-face:first-child::after { position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 30%); content:""; pointer-events:none; }
+      .tf-right .tf-face:first-child::after { background:linear-gradient(270deg,rgba(0,0,0,.08),transparent 30%); }
+      .trifold.open .tf-left { transform:none; transition-delay:0s; }
+      .trifold.open .tf-right { transform:none; transition-delay:.75s; }
+      .tf-controls { display:flex; justify-content:center; gap:10px; margin-top:26px; }
+      .tf-controls button { display:inline-flex; width:auto; height:auto; align-items:center; padding:11px 18px; white-space:nowrap; border:0; border-radius:100px; background:#1f1f1f; color:#fff; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+      .tf-controls .tf-zoom { background:#fff; color:#222; box-shadow:inset 0 0 0 1px rgba(0,0,0,.1); }
+      .tf-controls .tf-zoom img { display:none; }
+      @media (max-width:700px) { .duo { grid-template-columns:1fr; } .ptile { height:440px; } .trifold { padding:26px 10px 20px; } }
+      @media (prefers-reduced-motion:reduce) { .tf-panel { transition:none; } }
       /* Impresión: bento */
       .bento { display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:150px; gap:18px; }
       .tile { position:relative; overflow:hidden; border-radius:24px; background:#fff; box-shadow:var(--soft); }
@@ -235,7 +263,7 @@
 
         <nav class="cat-nav" aria-label="Categorías de proyectos">
           <a href="#logotipos">Logotipos <span>6</span></a>
-          <a href="#impresion">Impresión <span>6</span></a>
+          <a href="#impresion">Impresión <span>5</span></a>
           <a href="#redes">Redes sociales <span>48</span></a>
           <a href="#animacion">Animación <span>6</span></a>
           <a href="#video">Edición de video <span>4</span></a>
@@ -280,14 +308,34 @@
 
         <!-- 02 Impresión -->
         <section class="cat" id="impresion">
-          <div class="cat-head"><span class="cat-num">02</span><div><h3>Materiales para impresión</h3><p>Carteles, folletos y lonas pensados para verse de lejos y leerse de cerca.</p></div><span class="count">6 piezas</span></div>
-          <div class="bento">
-            <div class="tile t-a"><button class="zoom" data-full="assets/portafolio/impresion/ponteloslentes.webp"><img src="assets/portafolio/impresion/ponteloslentes.webp" alt="Cartel Ponte los lentes, Sentinella" loading="lazy"></button><span class="label">Ponte los lentes · cartel</span></div>
-            <div class="tile t-b"><button class="zoom" data-full="assets/portafolio/impresion/lona-scouts.webp"><img src="assets/portafolio/impresion/lona-scouts.webp" alt="Lona Tu pantalla te aísla, Scouts te conecta" loading="lazy"></button><span class="label">Lona Scouts</span></div>
-            <div class="tile t-c"><button class="zoom" data-full="assets/portafolio/impresion/cartel-collage.webp"><img src="assets/portafolio/impresion/cartel-collage.webp" alt="Cartel ilustrado en collage" loading="lazy"></button><span class="label">Cartel collage</span></div>
-            <div class="tile t-d t-contain"><button class="zoom" data-full="assets/portafolio/impresion/sentinella-flyer.webp"><img src="assets/portafolio/impresion/sentinella-flyer.webp" alt="Flyer de Sentinella" loading="lazy"></button><span class="label">Sentinella · flyer</span></div>
-            <div class="tile t-e"><button class="zoom" data-full="assets/portafolio/impresion/folleto-scouts-frente.webp"><img src="assets/portafolio/impresion/folleto-scouts-frente.webp" alt="Folleto tríptico Scouts, exterior" loading="lazy"></button><span class="label">Tríptico Scouts · exterior</span></div>
-            <div class="tile t-f"><button class="zoom" data-full="assets/portafolio/impresion/folleto-scouts-interior.webp"><img src="assets/portafolio/impresion/folleto-scouts-interior.webp" alt="Folleto tríptico Scouts, interior" loading="lazy"></button><span class="label">Tríptico Scouts · interior</span></div>
+          <div class="cat-head"><span class="cat-num">02</span><div><h3>Materiales para impresión</h3><p>Carteles, folletos y lonas pensados para verse de lejos y leerse de cerca.</p></div><span class="count">5 piezas</span></div>
+          <div class="print-group">
+            <h4 class="print-sub"><span>01</span>Pósters</h4>
+            <div class="duo">
+              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/ponteloslentes.webp"><img src="assets/portafolio/impresion/ponteloslentes.webp" alt="Póster Ponte los lentes, Sentinella" loading="lazy"></button><span class="label">Ponte los lentes</span></div>
+              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/cartel-collage.webp"><img src="assets/portafolio/impresion/cartel-collage.webp" alt="Póster ilustrado en collage" loading="lazy"></button><span class="label">Cartel collage</span></div>
+            </div>
+          </div>
+          <div class="print-group">
+            <h4 class="print-sub"><span>02</span>Lonas</h4>
+            <div class="duo">
+              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/lona-scouts.webp"><img src="assets/portafolio/impresion/lona-scouts.webp" alt="Lona Tu pantalla te aísla, Scouts te conecta" loading="lazy"></button><span class="label">Lona Scouts</span></div>
+              <div class="ptile"><button class="zoom" data-full="assets/portafolio/impresion/sentinella-flyer.webp"><img src="assets/portafolio/impresion/sentinella-flyer.webp" alt="Lona de Sentinella" loading="lazy"></button><span class="label">Lona Sentinella</span></div>
+            </div>
+          </div>
+          <div class="print-group">
+            <h4 class="print-sub"><span>03</span>Tríptico</h4>
+            <div class="trifold" data-trifold>
+              <div class="tf-stage">
+                <div class="tf-panel tf-left"><div class="tf-face"><img src="assets/portafolio/impresion/triptico-interior-1.webp" alt="Tríptico Scouts, interior: Campismo" loading="lazy"></div><div class="tf-face tf-back"><img src="assets/portafolio/impresion/triptico-exterior-3.webp" alt="Tríptico Scouts, portada: Actividades Scout" loading="lazy"></div></div>
+                <div class="tf-panel tf-mid"><div class="tf-face"><img src="assets/portafolio/impresion/triptico-interior-2.webp" alt="Tríptico Scouts, interior: Servicio a la comunidad" loading="lazy"></div></div>
+                <div class="tf-panel tf-right"><div class="tf-face"><img src="assets/portafolio/impresion/triptico-interior-3.webp" alt="Tríptico Scouts, interior: Excursiones" loading="lazy"></div><div class="tf-face tf-back"><img src="assets/portafolio/impresion/triptico-exterior-1.webp" alt="Tríptico Scouts, solapa: Reuniones semanales" loading="lazy"></div></div>
+              </div>
+              <div class="tf-controls">
+                <button type="button" class="tf-toggle" aria-pressed="false">Abrir tríptico</button>
+                <button type="button" class="zoom tf-zoom" data-full="assets/portafolio/impresion/folleto-scouts-interior.webp" data-gallery="assets/portafolio/impresion/folleto-scouts-interior.webp|Tríptico Scouts, interior;assets/portafolio/impresion/folleto-scouts-frente.webp|Tríptico Scouts, exterior">Ver en grande</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -436,7 +484,7 @@
             if (b.dataset.gallery) {
               group = b.dataset.gallery.split(';').map(function (x) { var p = x.split('|'); return { src: p[0], alt: p[1] || '' }; });
             } else {
-              var box = b.closest('[data-set], .bento, .posts, .logo-row, .strip') || document;
+              var box = b.closest('[data-set], .bento, .duo, .posts, .logo-row, .strip') || document;
               var els = Array.prototype.slice.call(box.querySelectorAll('.zoom[data-full]'));
               group = els.map(function (e) { var im = e.querySelector('img'); return { src: e.dataset.full, alt: im ? im.alt : '' }; });
               start = els.indexOf(b);
@@ -511,6 +559,16 @@
           seek.addEventListener('input', function () { dragging = true; if (v.duration) { v.currentTime = seek.value / 1000 * v.duration; } seek.style.setProperty('--p', seek.value / 10 + '%'); });
           seek.addEventListener('change', function () { dragging = false; });
           v.preload = 'metadata';
+        });
+
+        document.querySelectorAll('[data-trifold]').forEach(function (t) {
+          var btn = t.querySelector('.tf-toggle');
+          function set(open) { t.classList.toggle('open', open); btn.textContent = open ? 'Cerrar tríptico' : 'Abrir tríptico'; btn.setAttribute('aria-pressed', open); }
+          btn.addEventListener('click', function () { set(!t.classList.contains('open')); });
+          if ('IntersectionObserver' in window) {
+            var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { setTimeout(function () { set(true); }, 500); o.disconnect(); } }, { threshold: 0.55 });
+            o.observe(t);
+          } else set(true);
         });
 
         var links = document.querySelectorAll('.cat-nav a');
