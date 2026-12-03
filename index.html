@@ -317,6 +317,25 @@
       .works-foot a { padding:14px 26px; border-radius:100px; background:linear-gradient(145deg,var(--sky2),var(--sky)); box-shadow:0 16px 30px -12px rgba(47,123,255,.8); color:#fff; font-weight:600; }
       @media (max-width:900px) { .phones { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:18px 14px; padding:22px 16px; } .phone { width:auto; } .phone:nth-child(5):last-child { grid-column:1/-1; justify-self:center; width:calc(50% - 7px); } .playlist li { scroll-margin-top:84px; } .now { flex-wrap:wrap; align-items:baseline; gap:2px 10px; } .playlist li > .player-main { padding:14px 0 8px; animation:inuse-in .4s cubic-bezier(.2,.8,.2,1) both; } .social-row,.player { grid-template-columns:1fr; } .playlist { padding:0 22px 22px; } .bento { grid-template-columns:repeat(2,1fr); grid-auto-rows:170px; } .t-a,.t-b,.t-c,.t-d,.t-e,.t-f { grid-column:span 1; grid-row:span 2; } .t-a { grid-row:span 3; } .t-b,.t-e,.t-f { grid-column:span 2; } }
       @media (max-width:600px) { .works { padding-top:90px; } .cat-nav { flex-wrap:nowrap; justify-content:flex-start; width:auto; margin-top:50px; overflow-x:auto; scrollbar-width:none; } .cat-nav::-webkit-scrollbar { display:none; } .cat-nav a { flex:none; padding:8px 12px; font-size:.74rem; } .cat-head { flex-wrap:wrap; } .cat-head .count { margin-left:0; } .posts { grid-template-columns:repeat(2,1fr); } .posts .p,.posts .p:nth-child(4),.posts .p:nth-child(5) { grid-column:auto; } .posts .p.wide2 { grid-column:1/-1; } }
+      /* Orden redes: posts, carruseles, reels */
+      #redes > .panel + .panel { margin-top:24px; }
+      @media (min-width:901px) {
+        .posts-panel .posts { grid-template-columns:repeat(4,1fr); }
+        .posts-panel .posts .p { grid-column:auto; }
+        .posts-panel .posts .p.wide2 { grid-column:span 2; }
+        .reels-panel .phones { gap:26px; padding:34px 22px; }
+        .reels-panel .phone { width:min(18%,200px); }
+        .reels-panel .phone:nth-child(odd) { transform:rotate(-0.8deg); } .reels-panel .phone:nth-child(even) { transform:rotate(0.8deg) translateY(14px); }
+      }
+      @media (max-width:900px) {
+        .car-tabs { flex-wrap:wrap; overflow:visible; gap:7px; padding:16px 16px 2px; }
+        .car-tabs button { padding:8px 12px; font-size:.74rem; }
+      }
+      /* Aparición al hacer scroll */
+      .reveal { opacity:0; }
+      .reveal.in { animation:rv-in .8s var(--rv-d,0s) cubic-bezier(.2,.75,.25,1) both; }
+      @keyframes rv-in { from { opacity:0; translate:0 34px; scale:.98; } to { opacity:1; translate:0 0; scale:1; } }
+      @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; } .reveal.in { animation:none; } }
       /* Menú superior */
       .site-head { position:absolute; z-index:50; top:14px; left:50%; display:flex; align-items:center; justify-content:space-between; gap:18px; width:min(1180px, calc(100% - 32px)); font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif; transform:translateX(-50%); }
       .brand { color:#1f1f1f; font-size:1rem; font-weight:700; letter-spacing:-.02em; }
@@ -391,7 +410,19 @@
 
         <!-- 02 Redes sociales -->
         <section class="cat" id="redes">
-          <div class="cat-head"><span class="cat-num">02</span><div><h3>Material para redes sociales</h3><p>Carruseles, posts y reels con una voz visual propia para cada marca.</p></div><span class="count">49 piezas</span></div>
+          <div class="cat-head"><span class="cat-num">02</span><div><h3>Material para redes sociales</h3><p>Posts, carruseles y reels con una voz visual propia para cada marca.</p></div><span class="count">49 piezas</span></div>
+          <div class="panel posts-panel">
+            <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Posts<small>MaCa · Psicología · Open Day · Sentinella</small></div>
+            <div class="posts">
+              <div class="p sq"><button class="zoom" data-full="assets/portafolio/redes/maca-post2.webp"><img src="assets/portafolio/redes/maca-post2.webp" alt="Post de MaCa: panqué de Philadelphia con blueberries" loading="lazy"></button></div>
+              <div class="p sq"><button class="zoom" data-full="assets/portafolio/redes/maca-post3.webp"><img src="assets/portafolio/redes/maca-post3.webp" alt="Post de MaCa: charola con pepino, jícama y zanahoria" loading="lazy"></button></div>
+              <div class="p"><button class="zoom" data-full="assets/portafolio/redes/post-berrinche.webp"><img src="assets/portafolio/redes/post-berrinche.webp" alt="Post: ¿y si no es berrinche?" loading="lazy"></button></div>
+              <div class="p"><button class="zoom" data-full="assets/portafolio/redes/imagen7.webp"><img src="assets/portafolio/redes/imagen7.webp" alt="Post: Entender tu cerebro" loading="lazy"></button></div>
+              <div class="p"><button class="zoom" data-full="assets/portafolio/redes/post-cerebro.webp"><img src="assets/portafolio/redes/post-cerebro.webp" alt="Post: Tu mente dice que tiene mil cosas que hacer, pero tu cerebro necesita pausa" loading="lazy"></button></div>
+              <div class="p"><button class="zoom" data-full="assets/portafolio/redes/post5-open-day.webp"><img src="assets/portafolio/redes/post5-open-day.webp" alt="Post: Open Day 2026, Laboratorio de Visión, Robótica e Inteligencia Artificial" loading="lazy"></button></div>
+              <div class="p wide2"><button class="zoom" data-full="assets/portafolio/redes/post-sentinella.webp"><img src="assets/portafolio/redes/post-sentinella.webp" alt="Post: Sentinella, experiencia de realidad virtual para la prevención del suicidio" loading="lazy"></button></div>
+            </div>
+          </div>
           <div class="panel carousels" data-carousels>
             <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Carruseles<small>Desliza →</small></div>
             <div class="car-tabs" role="tablist">
@@ -449,28 +480,14 @@
               <div class="slide"><button class="zoom" data-full="assets/portafolio/redes/carrusel1-06.webp"><img src="assets/portafolio/redes/carrusel1-06.webp" alt="Carrusel ¿Qué es la neuropsicología?, lámina 6" loading="lazy"></button></div>
             </div>
           </div>
-          <div class="social-row">
-            <div class="panel">
-              <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Posts<small>MaCa · Psicología · Open Day · Sentinella</small></div>
-              <div class="posts">
-                <div class="p sq"><button class="zoom" data-full="assets/portafolio/redes/maca-post2.webp"><img src="assets/portafolio/redes/maca-post2.webp" alt="Post de MaCa: panqué de Philadelphia con blueberries" loading="lazy"></button></div>
-                <div class="p sq"><button class="zoom" data-full="assets/portafolio/redes/maca-post3.webp"><img src="assets/portafolio/redes/maca-post3.webp" alt="Post de MaCa: charola con pepino, jícama y zanahoria" loading="lazy"></button></div>
-                <div class="p"><button class="zoom" data-full="assets/portafolio/redes/post-berrinche.webp"><img src="assets/portafolio/redes/post-berrinche.webp" alt="Post: ¿y si no es berrinche?" loading="lazy"></button></div>
-                <div class="p"><button class="zoom" data-full="assets/portafolio/redes/imagen7.webp"><img src="assets/portafolio/redes/imagen7.webp" alt="Post: Entender tu cerebro" loading="lazy"></button></div>
-                <div class="p"><button class="zoom" data-full="assets/portafolio/redes/post-cerebro.webp"><img src="assets/portafolio/redes/post-cerebro.webp" alt="Post: Tu mente dice que tiene mil cosas que hacer, pero tu cerebro necesita pausa" loading="lazy"></button></div>
-                <div class="p"><button class="zoom" data-full="assets/portafolio/redes/post5-open-day.webp"><img src="assets/portafolio/redes/post5-open-day.webp" alt="Post: Open Day 2026, Laboratorio de Visión, Robótica e Inteligencia Artificial" loading="lazy"></button></div>
-                <div class="p wide2"><button class="zoom" data-full="assets/portafolio/redes/post-sentinella.webp"><img src="assets/portafolio/redes/post-sentinella.webp" alt="Post: Sentinella, experiencia de realidad virtual para la prevención del suicidio" loading="lazy"></button></div>
-              </div>
-            </div>
-            <div class="panel">
-              <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Reels<small>MaCa · Verde · Eventos</small></div>
-              <div class="phones">
-                <div class="phone"><video src="assets/portafolio/redes/reels-reel1.mp4" poster="assets/portafolio/redes/reels-reel1-poster.webp" width="720" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel de MaCa"></video></div>
-                <div class="phone"><video src="assets/portafolio/redes/reels-reel2.mp4" poster="assets/portafolio/redes/reels-reel2-poster.webp" width="654" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel de MaCa: Navidad"></video></div>
-                <div class="phone"><video src="assets/portafolio/redes/reel7.mp4" poster="assets/portafolio/redes/reel7-poster.webp" width="720" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: Verde"></video></div>
-                <div class="phone"><video src="assets/portafolio/redes/reel-entrevista2.mp4" poster="assets/portafolio/redes/reel-entrevista2-poster.webp" width="360" height="640" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: entrevista"></video></div>
-                <div class="phone"><video src="assets/portafolio/redes/reel-evento-1.mp4" poster="assets/portafolio/redes/reel-evento-1-poster.webp" width="360" height="640" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: evento Arte y Tecnología"></video></div>
-              </div>
+          <div class="panel reels-panel">
+            <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>Reels<small>MaCa · Verde · Eventos</small></div>
+            <div class="phones">
+              <div class="phone"><video src="assets/portafolio/redes/reels-reel1.mp4" poster="assets/portafolio/redes/reels-reel1-poster.webp" width="720" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel de MaCa"></video></div>
+              <div class="phone"><video src="assets/portafolio/redes/reels-reel2.mp4" poster="assets/portafolio/redes/reels-reel2-poster.webp" width="654" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel de MaCa: Navidad"></video></div>
+              <div class="phone"><video src="assets/portafolio/redes/reel7.mp4" poster="assets/portafolio/redes/reel7-poster.webp" width="720" height="1280" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: Verde"></video></div>
+              <div class="phone"><video src="assets/portafolio/redes/reel-entrevista2.mp4" poster="assets/portafolio/redes/reel-entrevista2-poster.webp" width="360" height="640" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: entrevista"></video></div>
+              <div class="phone"><video src="assets/portafolio/redes/reel-evento-1.mp4" poster="assets/portafolio/redes/reel-evento-1-poster.webp" width="360" height="640" muted playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" class="reel-video" preload="none" aria-label="Reel: evento Arte y Tecnología"></video></div>
             </div>
           </div>
         </section>
@@ -702,6 +719,20 @@
             o.observe(stage);
           }
         });
+
+        (function () {
+          if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+          var sel = '.cat-head, .panel, .lcard, .print-sub, .trifold, .ptile, .posts .p, .phone, .playlist li, .works-foot';
+          var els = document.querySelectorAll(sel);
+          var ro = new IntersectionObserver(function (en) {
+            en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); ro.unobserve(x.target); } });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          els.forEach(function (el) {
+            var sib = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(sel); });
+            el.style.setProperty('--rv-d', Math.min(sib.indexOf(el) * 0.08, 0.4) + 's');
+            el.classList.add('reveal'); ro.observe(el);
+          });
+        })();
 
         var links = document.querySelectorAll('.cat-nav a');
         if ('IntersectionObserver' in window) {
